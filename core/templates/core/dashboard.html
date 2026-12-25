@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard | SeatWise{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Dashboard</h2>
+    <p class="text-secondary">
+        Welcome to your school examination management system.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h6>Total Students</h6>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h6>Total Classes</h6>
+            <h2>{{ total_classes }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h6>Total Rooms</h6>
+            <h2>{{ total_rooms }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h6>Total Benches</h6>
+            <h2>{{ total_benches }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h6>Total Exams</h6>
+            <h2>{{ total_exams }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
