@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 
 # Create your views here.
 from .models import SchoolClass, Student, Room, Bench, Exam
-from .forms import StudentForm
+from .forms import StudentForm, SchoolClassForm
 
 def dashboard(request):
     context = {
@@ -66,3 +66,48 @@ def student_delete(request, student_id):
     return render(request, "core/student_confirm_delete.html", {
         "student": student
     })    
+def class_list(request):
+    classes = SchoolClass.objects.all()
+    return render(request, "core/class_list.html", {"classes": classes})
+
+
+def class_add(request):
+    if request.method == "POST":
+        form = SchoolClassForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("class_list")
+    else:
+        form = SchoolClassForm()
+
+    return render(request, "core/class_form.html", {
+        "form": form,
+        "title": "Add Class"
+    })
+def class_edit(request, class_id):
+    school_class = get_object_or_404(SchoolClass, id=class_id)
+
+    if request.method == "POST":
+        form = SchoolClassForm(request.POST, instance=school_class)
+        if form.is_valid():
+            form.save()
+            return redirect("class_list")
+    else:
+        form = SchoolClassForm(instance=school_class)
+
+    return render(request, "core/class_form.html", {
+        "form": form,
+        "title": "Edit Class"
+    })
+
+
+def class_delete(request, class_id):
+    school_class = get_object_or_404(SchoolClass, id=class_id)
+
+    if request.method == "POST":
+        school_class.delete()
+        return redirect("class_list")
+
+    return render(request, "core/class_confirm_delete.html", {
+        "school_class": school_class
+    })
