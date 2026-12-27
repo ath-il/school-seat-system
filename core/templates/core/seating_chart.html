@@ -1,0 +1,162 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Seating Chart — {{ exam.subject }} | SeatWise{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">Room-wise Seating Chart</h2>
+        <p class="text-secondary mb-0">
+            Subject: <strong>{{ exam.subject }}</strong> |
+            Date: <strong>{{ exam.exam_date }}</strong> |
+            Time: <strong>{{ exam.start_time|time:"H:i" }} – {{ exam.end_time|time:"H:i" }}</strong> |
+            Allocated: <strong>{{ summary.total_allocated }} / {{ summary.total_registered }}</strong>
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 no-print">
+        <a href="{% url 'allocation_manage' exam.id %}" class="btn btn-sm btn-outline-secondary">← Allocation Page</a>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-primary">
+            🖨️ Print Chart
+        </button>
+        <a href="{% url 'seating_chart_pdf' exam.id %}{% if selected_room_id or selected_class_id %}?{% if selected_room_id %}room_id={{ selected_room_id }}{% endif %}{% if selected_room_id and selected_class_id %}&{% endif %}{% if selected_class_id %}class_id={{ selected_class_id }}{% endif %}{% endif %}"
+           target="_blank" class="btn btn-sm btn-primary">
+            📄 Export Chart PDF
+        </a>
+        <a href="{% url 'allocation_student_list_pdf' exam.id %}{% if selected_room_id or selected_class_id %}?{% if selected_room_id %}room_id={{ selected_room_id }}{% endif %}{% if selected_room_id and selected_class_id %}&{% endif %}{% if selected_class_id %}class_id={{ selected_class_id }}{% endif %}{% endif %}"
+           target="_blank" class="btn btn-sm btn-outline-dark">
+            📋 Student List PDF
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4 no-print">
+    <div class="card-body py-3">
+        <form method="GET" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">Filter by Room</label>
+                <select name="room_id" class="form-select form-select-sm">
+                    <option value="">All Rooms</option>
+                    {% for room in rooms %}
+                    <option value="{{ room.id }}" {% if selected_room_id == room.id|stringformat:"s" %}selected{% endif %}>
+                        {{ room.room_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">Filter by Class</label>
+                <select name="class_id" class="form-select form-select-sm">
+                    <option value="">All Classes</option>
+                    {% for cls in classes %}
+                    <option value="{{ cls.id }}" {% if selected_class_id == cls.id|stringformat:"s" %}selected{% endif %}>
+                        {{ cls }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+                <a href="{% url 'seating_chart' exam.id %}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-3 small mb-3 no-print">
+    <span><span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle me-1">■</span> Occupied Seat</span>
+    <span><span class="badge bg-light text-secondary border border-secondary-subtle me-1">□</span> Empty Seat</span>
+    <span><span class="badge bg-secondary-subtle text-secondary me-1">—</span> Not Available (Bench capacity &lt; 3)</span>
+</div>
+
+{% if summary.total_allocated == 0 %}
+<div class="alert alert-info border-0 shadow-sm">
+    No seats have been allocated for this exam yet.
+    <a href="{% url 'allocation_manage' exam.id %}" class="alert-link">Go to Allocation Management</a> to generate seating.
+</div>
+{% endif %}
+
+{% for room_data in rooms_data %}
+<div class="card border-0 shadow-sm mb-4 page-break-room">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0">Room: {{ room_data.room.room_name }}</h5>
+            <small class="text-secondary">
+                Occupied: <strong>{{ room_data.occupied_count }}</strong> /
+                Capacity: <strong>{{ room_data.total_capacity }}</strong> |
+                Empty Seats: <strong>{{ room_data.empty_count }}</strong>
+            </small>
+        </div>
+        <div class="no-print d-flex gap-2">
+            <a href="{% url 'seating_chart_pdf' exam.id %}?room_id={{ room_data.room.id }}"
+               target="_blank" class="btn btn-sm btn-outline-primary">
+                Room Chart PDF
+            </a>
+            <a href="{% url 'allocation_student_list_pdf' exam.id %}?room_id={{ room_data.room.id }}"
+               target="_blank" class="btn btn-sm btn-outline-secondary">
+                Room Student List PDF
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        {% for bench_data in room_data.benches %}
+        <div class="border rounded p-3 mb-3 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <span class="fw-bold">Bench {{ bench_data.bench.bench_number }}</span>
+                    <span class="badge bg-light text-secondary border ms-2">
+                        Capacity: {{ bench_data.bench.capacity }}
+                    </span>
+                </div>
+                {% if bench_data.has_same_class %}
+                <span class="badge bg-warning text-dark">Same-class pair</span>
+                {% endif %}
+            </div>
+
+            <div class="row g-2">
+                {% for seat in bench_data.seats %}
+                <div class="col-md-4">
+                    {% if seat.state == 'occupied' %}
+                    <div class="seat-box seat-occupied">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-primary">Seat {{ seat.seat_number }} — {{ seat.label }}</span>
+                            <span class="badge bg-white text-dark border">{{ seat.allocation.student.school_class }}</span>
+                        </div>
+                        <div class="fw-bold">{{ seat.allocation.student.name }}</div>
+                        <div class="small text-secondary">Roll No: {{ seat.allocation.student.roll_number }}</div>
+                    </div>
+                    {% elif seat.state == 'filtered_out' %}
+                    <div class="seat-box seat-filtered-out">
+                        <div class="small fw-semibold mb-1">Seat {{ seat.seat_number }} — {{ seat.label }}</div>
+                        <div class="small text-secondary">{{ seat.allocation.student.school_class }} (filtered out)</div>
+                    </div>
+                    {% elif seat.state == 'empty' %}
+                    <div class="seat-box seat-empty d-flex flex-column justify-content-center align-items-center text-center">
+                        <div class="small fw-semibold">Seat {{ seat.seat_number }} — {{ seat.label }}</div>
+                        <div class="small">Empty Seat</div>
+                    </div>
+                    {% else %}
+                    <div class="seat-box seat-unavailable d-flex flex-column justify-content-center align-items-center text-center">
+                        <div class="small fw-semibold">Seat {{ seat.seat_number }} — {{ seat.label }}</div>
+                        <div class="small">— Not Available</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-secondary mb-0">No benches configured in this room.</p>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body text-center text-secondary py-5">
+        No rooms match the current filter criteria.
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

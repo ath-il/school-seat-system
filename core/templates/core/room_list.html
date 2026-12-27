@@ -5,50 +5,53 @@
 {% block content %}
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Room Management</h2>
-
+    <div>
+        <h2 class="fw-bold mb-0">Room Management</h2>
+        <p class="text-secondary mb-0">Manage examination rooms and view seating capacity.</p>
+    </div>
     <a href="{% url 'room_add' %}" class="btn btn-primary">
         + Add Room
     </a>
 </div>
 
-<div class="card shadow-sm">
+<div class="card border-0 shadow-sm">
     <div class="card-body">
-<table class="table table-hover">
-    <thead>
-        <tr>
-            <th>Room Name</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Room Name</th>
+                        <th>Benches</th>
+                        <th>Total Capacity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-    <tbody>
-        {% for room in rooms %}
-        <tr>
-            <td>{{ room.room_name }}</td>
-
-            <td>
-                <a href="{% url 'room_edit' room.id %}"
-                   class="btn btn-sm btn-warning">
-                    Edit
-                </a>
-
-                <a href="{% url 'room_delete' room.id %}"
-                   class="btn btn-sm btn-danger">
-                    Delete
-                </a>
-            </td>
-        </tr>
-
-        {% empty %}
-        <tr>
-            <td colspan="2" class="text-center">
-                No rooms added yet.
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+                <tbody>
+                    {% for room in rooms %}
+                    <tr>
+                        <td class="fw-semibold">{{ room.room_name }}</td>
+                        <td>{{ room.bench_count }}</td>
+                        <td>{{ room.total_capacity|default:0 }} Students</td>
+                        <td>
+                            <a href="{% url 'room_edit' room.id %}" class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+                            <a href="{% url 'room_delete' room.id %}" class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            No rooms added yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 

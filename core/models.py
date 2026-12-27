@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db.models import Q
 
@@ -6,6 +7,20 @@ from django.db.models import Q
 class SchoolClass(models.Model):
     class_name = models.CharField(max_length=20)
     section = models.CharField(max_length=10)
+
+    def clean(self):
+        super().clean()
+        if self.class_name and self.section:
+            duplicate = SchoolClass.objects.filter(
+                class_name__iexact=self.class_name.strip(),
+                section__iexact=self.section.strip(),
+            )
+            if self.pk:
+                duplicate = duplicate.exclude(pk=self.pk)
+            if duplicate.exists():
+                raise ValidationError(
+                    f"Class {self.class_name.strip()} {self.section.strip()} already exists."
+                )
 
     def __str__(self):
         return f"{self.class_name} {self.section}"
@@ -67,6 +82,13 @@ class Bench(models.Model):
             )
         ]
 
+    def clean(self):
+        super().clean()
+        if self.bench_number is not None and self.bench_number < 1:
+            raise ValidationError({"bench_number": "Bench number must be at least 1."})
+        if self.capacity is not None and not (1 <= self.capacity <= 3):
+            raise ValidationError({"capacity": "Bench capacity must be between 1 and 3."})
+
     def __str__(self):
         return f"{self.room.room_name} - Bench {self.bench_number}"
 
@@ -75,6 +97,11 @@ class Exam(models.Model):
     exam_date = models.DateField()
     start_time = models.TimeField()
     end_time = models.TimeField()
+
+    def clean(self):
+        super().clean()
+        if self.start_time and self.end_time and self.start_time >= self.end_time:
+            raise ValidationError({"end_time": "End time must be later than start time."})
 
     def __str__(self):
         return f"{self.subject} - {self.exam_date}"
@@ -142,6 +169,27 @@ class Allocation(models.Model):
                 name="unique_seat_per_exam"
             )
         ]
+
+    def clean(self):
+        super().clean()
+        if self.bench_id and self.seat_number is not None:
+            if self.seat_number < 1 or self.seat_number > self.bench.capacity:
+                raise ValidationError(
+                    {
+                        "seat_number": (
+                            f"Seat {self.seat_number} is invalid for {self.bench} "
+                            f"(capacity {self.bench.capacity})."
+                        )
+                    }
+                )
+        if self.exam_id and self.student_id:
+            if not ExamRegistration.objects.filter(
+                exam_id=self.exam_id,
+                student_id=self.student_id,
+            ).exists():
+                raise ValidationError(
+                    "Only students registered for this exam can be allocated a seat."
+                )
 
     def __str__(self):
         return f"{self.student} - {self.bench}"
