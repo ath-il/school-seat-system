@@ -1,5 +1,5 @@
 from django import forms
-from .models import SchoolClass, Student, Room, Bench, Exam, ExamRegistration
+from .models import SchoolClass, Student, Room, Bench, Exam
 
 
 class SchoolClassForm(forms.ModelForm):
