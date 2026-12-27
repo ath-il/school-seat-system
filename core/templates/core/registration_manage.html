@@ -1,0 +1,84 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Exam Registration | SeatWise{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-2">Exam Registration</h2>
+
+<p class="text-muted">
+    Subject: {{ exam.subject }} |
+    Date: {{ exam.exam_date }}
+</p>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <h5>Register Students</h5>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.students }}
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Register Selected Students
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h5>Registered Students</h5>
+
+        <p>
+            Total Registered:
+            <strong>{{ registrations.count }}</strong>
+        </p>
+
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+             {% for registration in registrations %}
+<tr>
+    <td>{{ registration.student.roll_number }}</td>
+
+    <td>{{ registration.student.name }}</td>
+
+    <td>
+        {{ registration.student.school_class.class_name }}
+        {{ registration.student.school_class.section }}
+    </td>
+
+    <!-- Remove Button -->
+    <td>
+        <form method="POST"
+              action="{% url 'registration_remove' exam.id registration.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">
+                Remove
+            </button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

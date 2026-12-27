@@ -2,7 +2,8 @@ from django.db import models
 
 # Create your models here.
 from django.db import models
-
+from django.core.validators import MinValueValidator, MaxValueValidator
+from django.db.models import Q
 
 # 1. School Class
 class SchoolClass(models.Model):
@@ -45,22 +46,32 @@ class Room(models.Model):
 class Bench(models.Model):
     room = models.ForeignKey(
         Room,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="benches"
     )
-
     bench_number = models.PositiveIntegerField()
-
-    def __str__(self):
-        return f"{self.room} - Bench {self.bench_number}"
+    capacity = models.PositiveSmallIntegerField(
+        default=2,
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(3)
+        ]
+    )
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
                 fields=["room", "bench_number"],
                 name="unique_bench_per_room"
+            ),
+            models.CheckConstraint(
+                condition=Q(capacity__gte=1) & Q(capacity__lte=3),
+                name="bench_capacity_1_to_3"
             )
         ]
+
+    def __str__(self):
+        return f"{self.room.room_name} - Bench {self.bench_number}"
 
 class Exam(models.Model):
     subject = models.CharField(max_length=100)
@@ -118,7 +129,8 @@ class Allocation(models.Model):
     seat_number = models.PositiveSmallIntegerField(
         choices=[
             (1, "Left"),
-            (2, "Right")
+            (2, "Middle"),
+            (3, "Right"),
         ]
     )
 

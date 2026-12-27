@@ -96,14 +96,14 @@
         <a href="/" class="active">▦ Dashboard</a>
         <a href="{% url 'student_list' %}">👨‍🎓 Students</a>
         <a href="{% url 'class_list' %}">🏫 Classes</a>
-        <a href="#">🏢 Rooms</a>
-        <a href="#">🪑 Benches</a>
+        <a href="{% url 'room_list' %}">🏢 Rooms</a>
+        <a href="{% url 'bench_list' %}">🪑 Benches</a>
 
         <hr class="border-secondary">
 
         <small class="text-uppercase text-secondary">Examination</small>
 
-        <a href="#">📅 Exams</a>
+        <a href="{% url 'exam_list' %}">📅 Exams</a>
         <a href="#">📋 Registrations</a>
         <a href="#">⚙️ Seat Allocation</a>
     </aside>

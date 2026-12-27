@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Room Management | SeatWise{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Room Management</h2>
+
+    <a href="{% url 'room_add' %}" class="btn btn-primary">
+        + Add Room
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Room Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ room.room_name }}</td>
+
+            <td>
+                <a href="{% url 'room_edit' room.id %}"
+                   class="btn btn-sm btn-warning">
+                    Edit
+                </a>
+
+                <a href="{% url 'room_delete' room.id %}"
+                   class="btn btn-sm btn-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-center">
+                No rooms added yet.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </div>
+</div>
+
+{% endblock %}
