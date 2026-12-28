@@ -18,3 +18,15 @@ env/
 
 # VS Code
 .vscode/
+
+# Database backups (contain local data — never commit)
+backups/
+
+# Next.js web app
+web/node_modules/
+web/.next/
+web/.env
+web/.env.local
+web/.env.*.local
+web/out/
+web/coverage/
