@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Django authentication user table (read-only for Auth.js PBKDF2 verification).
+/// Preserved exactly as created by Django's auth migrations.
+model auth_user {
+  id           Int       @id @default(autoincrement())
+  password     String    @db.VarChar(128)
+  last_login   DateTime? @db.Timestamptz(6)
+  is_superuser Boolean
+  username     String    @unique @db.VarChar(150)
+  first_name   String    @db.VarChar(150)
+  last_name    String    @db.VarChar(150)
+  email        String    @db.VarChar(254)
+  is_staff     Boolean
+  is_active    Boolean
+  date_joined  DateTime  @db.Timestamptz(6)
+}
+
+model SchoolClass {
+  id         BigInt    @id @default(autoincrement())
+  class_name String    @db.VarChar(20)
+  section    String    @db.VarChar(10)
+  students   Student[]
+
+  @@map("core_schoolclass")
+}
+
+model Student {
+  id              BigInt             @id @default(autoincrement())
+  name            String             @db.VarChar(100)
+  roll_number     String             @db.VarChar(20)
+  school_class_id BigInt
+  school_class    SchoolClass        @relation(fields: [school_class_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  registrations   ExamRegistration[]
+  allocations     Allocation[]
+
+  @@unique([school_class_id, roll_number], map: "unique_roll_number_per_class")
+  @@index([school_class_id])
+  @@map("core_student")
+}
+
+model Room {
+  id        BigInt  @id @default(autoincrement())
+  room_name String  @unique @db.VarChar(50)
+  benches   Bench[]
+
+  @@map("core_room")
+}
+
+model Bench {
+  id           BigInt       @id @default(autoincrement())
+  bench_number Int
+  capacity     Int          @default(2) @db.SmallInt
+  room_id      BigInt
+  room         Room         @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  allocations  Allocation[]
+
+  @@unique([room_id, bench_number], map: "unique_bench_per_room")
+  @@index([room_id])
+  @@map("core_bench")
+}
+
+model Exam {
+  id            BigInt             @id @default(autoincrement())
+  subject       String             @db.VarChar(100)
+  exam_date     DateTime           @db.Date
+  start_time    DateTime           @db.Time(6)
+  end_time      DateTime           @db.Time(6)
+  registrations ExamRegistration[]
+  allocations   Allocation[]
+
+  @@map("core_exam")
+}
+
+model ExamRegistration {
+  id         BigInt  @id @default(autoincrement())
+  exam_id    BigInt
+  student_id BigInt
+  exam       Exam    @relation(fields: [exam_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  student    Student @relation(fields: [student_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([exam_id, student_id], map: "unique_student_exam_registration")
+  @@index([exam_id])
+  @@index([student_id])
+  @@map("core_examregistration")
+}
+
+model Allocation {
+  id          BigInt  @id @default(autoincrement())
+  seat_number Int     @db.SmallInt
+  exam_id     BigInt
+  student_id  BigInt
+  bench_id    BigInt
+  exam        Exam    @relation(fields: [exam_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  student     Student @relation(fields: [student_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  bench       Bench   @relation(fields: [bench_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([exam_id, student_id], map: "unique_student_allocation_per_exam")
+  @@unique([exam_id, bench_id, seat_number], map: "unique_seat_per_exam")
+  @@index([exam_id])
+  @@index([student_id])
+  @@index([bench_id])
+  @@map("core_allocation")
+}
