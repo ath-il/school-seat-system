@@ -16,6 +16,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PaginationBar } from "@/components/shared/pagination-bar";
 import { DeleteActionButton } from "@/components/shared/delete-action-button";
+import { RoomBenchManager } from "@/components/modules/room-bench-manager";
 import { listBenches } from "@/server/services/bench.service";
 import { listAllRoomOptions } from "@/server/services/room.service";
 import { parsePositiveIntParam } from "@/lib/utils";
@@ -72,24 +73,31 @@ export default async function BenchesPage({
                 <option value="">All Rooms</option>
                 {rooms.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.roomName}
+                    {r.roomName} ({r.totalCapacity} seats)
                   </option>
                 ))}
               </Select>
             </div>
             <Button type="submit" size="sm">
-              Filter
+              Select Room
             </Button>
             {roomId ? (
               <Button variant="outline" size="sm" asChild>
-                <Link href="/benches">Reset</Link>
+                <Link href="/benches">Show All Rooms</Link>
               </Button>
             ) : null}
           </form>
         </CardContent>
       </Card>
 
-      <Card>
+      {roomId ? (
+        <RoomBenchManager
+          rooms={rooms}
+          selectedRoomId={roomId}
+          benches={data.items}
+        />
+      ) : (
+        <Card>
         <CardContent className="p-0">
           {data.items.length === 0 ? (
             <EmptyState
@@ -163,6 +171,7 @@ export default async function BenchesPage({
           )}
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }

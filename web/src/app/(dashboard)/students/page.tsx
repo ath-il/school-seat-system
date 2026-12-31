@@ -44,12 +44,20 @@ export default async function StudentsPage({
         title="Students"
         description="Search students by name or roll number and filter by class. Roll numbers are unique per class."
         actions={
-          <Button asChild>
-            <Link href="/students/new">
-              <Plus className="h-4 w-4" />
-              Add Student
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" asChild>
+              <Link href="/students/quick">
+                <Plus className="h-4 w-4" />
+                Quick Identification
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/students/new">
+                <Plus className="h-4 w-4" />
+                Add Student
+              </Link>
+            </Button>
+          </div>
         }
       />
 
@@ -125,7 +133,16 @@ export default async function StudentsPage({
                       <TableCell className="font-mono text-xs font-semibold">
                         {student.rollNumber}
                       </TableCell>
-                      <TableCell className="font-medium">{student.name}</TableCell>
+                      <TableCell className="font-medium">
+                        <div className="flex items-center gap-2">
+                          <span>{student.name ?? "—"}</span>
+                          {student.identificationMode === "quick" ? (
+                            <Badge variant="secondary" className="text-[11px]">
+                              Quick ID
+                            </Badge>
+                          ) : null}
+                        </div>
+                      </TableCell>
                       <TableCell>
                         <Badge variant="outline">{student.classLabel}</Badge>
                       </TableCell>
@@ -139,8 +156,8 @@ export default async function StudentsPage({
                           </Button>
                           <DeleteActionButton
                             endpoint={`/api/students/${student.id}`}
-                            title={`Delete Student "${student.name}"?`}
-                            description={`Deleting "${student.name}" will also remove all of their exam registrations and seat allocations.`}
+                            title={`Delete Student "${student.displayName}"?`}
+                            description={`Deleting "${student.displayName}" will also remove all of their exam registrations and seat allocations.`}
                           />
                         </div>
                       </TableCell>

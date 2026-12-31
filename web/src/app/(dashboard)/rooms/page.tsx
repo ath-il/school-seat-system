@@ -111,7 +111,7 @@ export default async function RoomsPage({
                         <div className="inline-flex items-center gap-1.5">
                           <Button variant="outline" size="sm" asChild>
                             <Link href={`/benches?roomId=${room.id}`}>
-                              View Benches
+                              Configure Benches
                             </Link>
                           </Button>
                           <Button variant="outline" size="sm" asChild>

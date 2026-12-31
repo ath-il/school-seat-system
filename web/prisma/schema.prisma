@@ -24,22 +24,24 @@ model auth_user {
 }
 
 model SchoolClass {
-  id         BigInt    @id @default(autoincrement())
-  class_name String    @db.VarChar(20)
-  section    String    @db.VarChar(10)
-  students   Student[]
+  id           BigInt      @id @default(autoincrement())
+  class_name   String      @db.VarChar(20)
+  section      String      @db.VarChar(10)
+  students     Student[]
+  exam_classes ExamClass[]
 
   @@map("core_schoolclass")
 }
 
 model Student {
-  id              BigInt             @id @default(autoincrement())
-  name            String             @db.VarChar(100)
-  roll_number     String             @db.VarChar(20)
-  school_class_id BigInt
-  school_class    SchoolClass        @relation(fields: [school_class_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  registrations   ExamRegistration[]
-  allocations     Allocation[]
+  id                  BigInt             @id @default(autoincrement())
+  name                String?            @db.VarChar(100)
+  roll_number         String             @db.VarChar(20)
+  identification_mode String             @default("full") @db.VarChar(20)
+  school_class_id     BigInt
+  school_class        SchoolClass        @relation(fields: [school_class_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  registrations       ExamRegistration[]
+  allocations         Allocation[]
 
   @@unique([school_class_id, roll_number], map: "unique_roll_number_per_class")
   @@index([school_class_id])
@@ -55,12 +57,13 @@ model Room {
 }
 
 model Bench {
-  id           BigInt       @id @default(autoincrement())
-  bench_number Int
-  capacity     Int          @default(2) @db.SmallInt
-  room_id      BigInt
-  room         Room         @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  allocations  Allocation[]
+  id              BigInt              @id @default(autoincrement())
+  bench_number    Int
+  capacity        Int                 @default(2) @db.SmallInt
+  room_id         BigInt
+  room            Room                @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  allocations     Allocation[]
+  bench_overrides ExamBenchOverride[]
 
   @@unique([room_id, bench_number], map: "unique_bench_per_room")
   @@index([room_id])
@@ -68,15 +71,47 @@ model Bench {
 }
 
 model Exam {
-  id            BigInt             @id @default(autoincrement())
-  subject       String             @db.VarChar(100)
-  exam_date     DateTime           @db.Date
-  start_time    DateTime           @db.Time(6)
-  end_time      DateTime           @db.Time(6)
-  registrations ExamRegistration[]
-  allocations   Allocation[]
+  id              BigInt              @id @default(autoincrement())
+  subject         String              @db.VarChar(100)
+  exam_date       DateTime            @db.Date
+  start_time      DateTime            @db.Time(6)
+  end_time        DateTime            @db.Time(6)
+  session         String?             @db.VarChar(50)
+  registrations   ExamRegistration[]
+  allocations     Allocation[]
+  bench_overrides ExamBenchOverride[]
+  exam_classes    ExamClass[]
 
   @@map("core_exam")
+}
+
+model ExamBenchOverride {
+  id                BigInt   @id @default(autoincrement())
+  exam_id           BigInt
+  bench_id          BigInt
+  override_capacity Int      @db.SmallInt
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @updatedAt @db.Timestamptz(6)
+  exam              Exam     @relation(fields: [exam_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bench             Bench    @relation(fields: [bench_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([exam_id, bench_id], map: "unique_exam_bench_override")
+  @@index([exam_id])
+  @@index([bench_id])
+  @@map("core_exambenchoverride")
+}
+
+model ExamClass {
+  id              BigInt      @id @default(autoincrement())
+  exam_id         BigInt
+  school_class_id BigInt
+  exam            Exam        @relation(fields: [exam_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  school_class    SchoolClass @relation(fields: [school_class_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([exam_id, school_class_id], map: "unique_exam_school_class")
+  @@index([exam_id])
+  @@index([school_class_id])
+  @@map("core_examclass")
 }
 
 model ExamRegistration {

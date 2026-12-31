@@ -144,6 +144,7 @@ exports.Prisma.StudentScalarFieldEnum = {
   id: 'id',
   name: 'name',
   roll_number: 'roll_number',
+  identification_mode: 'identification_mode',
   school_class_id: 'school_class_id'
 };
 
@@ -164,7 +165,23 @@ exports.Prisma.ExamScalarFieldEnum = {
   subject: 'subject',
   exam_date: 'exam_date',
   start_time: 'start_time',
-  end_time: 'end_time'
+  end_time: 'end_time',
+  session: 'session'
+};
+
+exports.Prisma.ExamBenchOverrideScalarFieldEnum = {
+  id: 'id',
+  exam_id: 'exam_id',
+  bench_id: 'bench_id',
+  override_capacity: 'override_capacity',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.ExamClassScalarFieldEnum = {
+  id: 'id',
+  exam_id: 'exam_id',
+  school_class_id: 'school_class_id'
 };
 
 exports.Prisma.ExamRegistrationScalarFieldEnum = {
@@ -204,6 +221,8 @@ exports.Prisma.ModelName = {
   Room: 'Room',
   Bench: 'Bench',
   Exam: 'Exam',
+  ExamBenchOverride: 'ExamBenchOverride',
+  ExamClass: 'ExamClass',
   ExamRegistration: 'ExamRegistration',
   Allocation: 'Allocation'
 };

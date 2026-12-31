@@ -4,19 +4,29 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ArrowLeftRight,
+  Check,
+  Eye,
   FileText,
   Loader2,
   Map,
   RefreshCw,
   Settings2,
   Trash2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
-import type { GenerateAllocationResultDTO, RoomDTO } from "@/types/dto";
+import type {
+  AllocationPreviewAssignmentDTO,
+  AllocationPreviewDTO,
+  GenerateAllocationResultDTO,
+  RoomDTO,
+} from "@/types/dto";
 
 export function AllocationControls({
   examId,
@@ -32,16 +42,130 @@ export function AllocationControls({
   const router = useRouter();
   const [selectedRoomIds, setSelectedRoomIds] = React.useState<string[]>([]);
   const [loadingAction, setLoadingAction] = React.useState<
-    "generate" | "regenerate" | "clear" | null
+    "generate" | "regenerate" | "clear" | "preview" | "confirm" | null
   >(null);
   const [confirmMode, setConfirmMode] = React.useState<
     "regenerate" | "clear" | null
+  >(null);
+  const [preview, setPreview] = React.useState<AllocationPreviewDTO | null>(null);
+  const [draftAssignments, setDraftAssignments] = React.useState<
+    AllocationPreviewAssignmentDTO[]
+  >([]);
+  const [swapSourceStudentId, setSwapSourceStudentId] = React.useState<
+    string | null
   >(null);
 
   function toggleRoom(id: string, checked: boolean) {
     setSelectedRoomIds((prev) =>
       checked ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((x) => x !== id)
     );
+  }
+
+  async function handlePreview() {
+    setLoadingAction("preview");
+    setSwapSourceStudentId(null);
+    try {
+      const res = await fetch(`/api/exams/${examId}/allocations/preview`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roomIds: selectedRoomIds.length > 0 ? selectedRoomIds : undefined,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.error || "Failed to generate allocation preview.");
+        return;
+      }
+      const p = data as AllocationPreviewDTO;
+      setPreview(p);
+      setDraftAssignments(p.assignments);
+      toast.success(
+        `Preview ready for ${p.assignments.length} student(s). Review or swap seats before saving.`
+      );
+    } catch {
+      toast.error("Network error while previewing allocations.");
+    } finally {
+      setLoadingAction(null);
+    }
+  }
+
+  function handleSwapClick(studentId: string) {
+    if (!swapSourceStudentId) {
+      setSwapSourceStudentId(studentId);
+      return;
+    }
+    if (swapSourceStudentId === studentId) {
+      setSwapSourceStudentId(null);
+      return;
+    }
+    setDraftAssignments((prev) => {
+      const next = prev.map((item) => ({ ...item }));
+      const a = next.find((x) => x.studentId === swapSourceStudentId);
+      const b = next.find((x) => x.studentId === studentId);
+      if (!a || !b) return prev;
+      const tmp = {
+        benchId: a.benchId,
+        roomId: a.roomId,
+        roomName: a.roomName,
+        benchNumber: a.benchNumber,
+        benchCapacity: a.benchCapacity,
+        seatNumber: a.seatNumber,
+      };
+      a.benchId = b.benchId;
+      a.roomId = b.roomId;
+      a.roomName = b.roomName;
+      a.benchNumber = b.benchNumber;
+      a.benchCapacity = b.benchCapacity;
+      a.seatNumber = b.seatNumber;
+
+      b.benchId = tmp.benchId;
+      b.roomId = tmp.roomId;
+      b.roomName = tmp.roomName;
+      b.benchNumber = tmp.benchNumber;
+      b.benchCapacity = tmp.benchCapacity;
+      b.seatNumber = tmp.seatNumber;
+      return next;
+    });
+    setSwapSourceStudentId(null);
+    toast.info("Seats swapped in preview. Click Confirm & Save to commit.");
+  }
+
+  async function handleConfirmPreview() {
+    if (!preview || draftAssignments.length === 0) return;
+    setLoadingAction("confirm");
+    try {
+      const res = await fetch(`/api/exams/${examId}/allocations/confirm`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          replaceExisting: totalAllocated > 0,
+          roomIds: selectedRoomIds.length > 0 ? selectedRoomIds : undefined,
+          assignments: draftAssignments.map((a) => ({
+            studentId: a.studentId,
+            benchId: a.benchId,
+            seatNumber: a.seatNumber,
+          })),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.error || "Failed to save allocations.");
+        return;
+      }
+      const result = data as GenerateAllocationResultDTO;
+      toast.success(
+        `Saved ${result.createdCount} seat allocation(s) atomically across ${result.roomsUsed} room(s).`
+      );
+      setPreview(null);
+      setDraftAssignments([]);
+      setSwapSourceStudentId(null);
+      router.refresh();
+    } catch {
+      toast.error("Network error while confirming allocations.");
+    } finally {
+      setLoadingAction(null);
+    }
   }
 
   async function callAction(mode: "generate" | "regenerate" | "clear") {
@@ -134,6 +258,19 @@ export function AllocationControls({
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={loadingAction !== null}
+            onClick={handlePreview}
+          >
+            {loadingAction === "preview" ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+            Preview Plan &amp; Adjust
+          </Button>
           {totalAllocated === 0 ? (
             <Button
               type="button"
@@ -198,6 +335,116 @@ export function AllocationControls({
           )}
         </div>
 
+        {preview ? (
+          <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-bold text-foreground">
+                  Allocation Preview ({draftAssignments.length} students ·{" "}
+                  {preview.roomsUsed} room(s))
+                </h4>
+                <p className="text-xs text-muted-foreground">
+                  {preview.mixingNote} Click two students to swap their seats
+                  before saving atomically.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={loadingAction !== null}
+                  onClick={handleConfirmPreview}
+                >
+                  {loadingAction === "confirm" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Check className="h-3.5 w-3.5" />
+                  )}
+                  Confirm &amp; Save Atomically
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={loadingAction !== null}
+                  onClick={() => {
+                    setPreview(null);
+                    setDraftAssignments([]);
+                    setSwapSourceStudentId(null);
+                  }}
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Discard
+                </Button>
+              </div>
+            </div>
+
+            <div className="max-h-72 overflow-y-auto rounded-lg border border-border bg-card">
+              <table className="w-full text-sm">
+                <thead className="sticky top-0 bg-secondary text-left text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2">Room / Bench</th>
+                    <th className="px-3 py-2">Seat</th>
+                    <th className="px-3 py-2">Student</th>
+                    <th className="px-3 py-2">Class</th>
+                    <th className="px-3 py-2 text-right">Manual Swap</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {[...draftAssignments]
+                    .sort((a, b) => {
+                      const r = a.roomName.localeCompare(b.roomName);
+                      if (r !== 0) return r;
+                      if (a.benchNumber !== b.benchNumber)
+                        return a.benchNumber - b.benchNumber;
+                      return a.seatNumber - b.seatNumber;
+                    })
+                    .map((item) => {
+                      const isSelected = swapSourceStudentId === item.studentId;
+                      return (
+                        <tr
+                          key={item.studentId}
+                          className={isSelected ? "bg-blue-50" : undefined}
+                        >
+                          <td className="px-3 py-1.5 font-medium">
+                            {item.roomName} · Bench {item.benchNumber}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            Seat {item.seatNumber} / {item.benchCapacity}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            <span className="font-mono text-xs font-semibold mr-1.5">
+                              {item.rollNumber}
+                            </span>
+                            {item.studentName}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            <Badge variant="outline">{item.classLabel}</Badge>
+                          </td>
+                          <td className="px-3 py-1.5 text-right">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={isSelected ? "default" : "outline"}
+                              onClick={() => handleSwapClick(item.studentId)}
+                            >
+                              <ArrowLeftRight className="h-3 w-3" />
+                              {isSelected
+                                ? "Selected"
+                                : swapSourceStudentId
+                                  ? "Swap Here"
+                                  : "Select"}
+                            </Button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : null}
+
         <ConfirmDialog
           open={confirmMode === "regenerate"}
           onOpenChange={(open) => !open && setConfirmMode(null)}
@@ -208,6 +455,116 @@ export function AllocationControls({
           loading={loadingAction === "regenerate"}
           onConfirm={() => callAction("regenerate")}
         />
+
+        {preview ? (
+          <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-bold text-foreground">
+                  Allocation Preview ({draftAssignments.length} students ·{" "}
+                  {preview.roomsUsed} room(s))
+                </h4>
+                <p className="text-xs text-muted-foreground">
+                  {preview.mixingNote} Click two students to swap their seats
+                  before saving atomically.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={loadingAction !== null}
+                  onClick={handleConfirmPreview}
+                >
+                  {loadingAction === "confirm" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Check className="h-3.5 w-3.5" />
+                  )}
+                  Confirm &amp; Save Atomically
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={loadingAction !== null}
+                  onClick={() => {
+                    setPreview(null);
+                    setDraftAssignments([]);
+                    setSwapSourceStudentId(null);
+                  }}
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Discard
+                </Button>
+              </div>
+            </div>
+
+            <div className="max-h-72 overflow-y-auto rounded-lg border border-border bg-card">
+              <table className="w-full text-sm">
+                <thead className="sticky top-0 bg-secondary text-left text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2">Room / Bench</th>
+                    <th className="px-3 py-2">Seat</th>
+                    <th className="px-3 py-2">Student</th>
+                    <th className="px-3 py-2">Class</th>
+                    <th className="px-3 py-2 text-right">Manual Swap</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {[...draftAssignments]
+                    .sort((a, b) => {
+                      const r = a.roomName.localeCompare(b.roomName);
+                      if (r !== 0) return r;
+                      if (a.benchNumber !== b.benchNumber)
+                        return a.benchNumber - b.benchNumber;
+                      return a.seatNumber - b.seatNumber;
+                    })
+                    .map((item) => {
+                      const isSelected = swapSourceStudentId === item.studentId;
+                      return (
+                        <tr
+                          key={item.studentId}
+                          className={isSelected ? "bg-blue-50" : undefined}
+                        >
+                          <td className="px-3 py-1.5 font-medium">
+                            {item.roomName} · Bench {item.benchNumber}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            Seat {item.seatNumber} / {item.benchCapacity}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            <span className="font-mono text-xs font-semibold mr-1.5">
+                              {item.rollNumber}
+                            </span>
+                            {item.studentName}
+                          </td>
+                          <td className="px-3 py-1.5">
+                            <Badge variant="outline">{item.classLabel}</Badge>
+                          </td>
+                          <td className="px-3 py-1.5 text-right">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={isSelected ? "default" : "outline"}
+                              onClick={() => handleSwapClick(item.studentId)}
+                            >
+                              <ArrowLeftRight className="h-3 w-3" />
+                              {isSelected
+                                ? "Selected"
+                                : swapSourceStudentId
+                                  ? "Swap Here"
+                                  : "Select"}
+                            </Button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : null}
 
         <ConfirmDialog
           open={confirmMode === "clear"}

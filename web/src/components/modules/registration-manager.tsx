@@ -147,10 +147,11 @@ export function RegistrationManager({
                         />
                         <div className="min-w-0 leading-tight">
                           <span className="block truncate font-medium text-foreground">
-                            {student.name}
+                            {student.displayName}
                           </span>
                           <span className="text-xs text-muted-foreground">
                             Roll {student.rollNumber} · {student.classLabel}
+                            {student.identificationMode === "quick" ? " · Quick ID" : ""}
                           </span>
                         </div>
                       </label>

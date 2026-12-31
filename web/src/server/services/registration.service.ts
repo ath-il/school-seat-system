@@ -51,7 +51,7 @@ export async function getExamRegistrationData(
       id: idToString(r.id),
       examId: idToString(r.exam_id),
       studentId: idToString(r.student_id),
-      studentName: r.student.name,
+      studentName: r.student.name?.trim() || `Roll ${r.student.roll_number}`,
       rollNumber: r.student.roll_number,
       schoolClassId: idToString(r.student.school_class_id),
       classLabel: `${r.student.school_class.class_name} ${r.student.school_class.section}`,
@@ -61,6 +61,8 @@ export async function getExamRegistrationData(
       .map((s) => ({
         id: idToString(s.id),
         name: s.name,
+        displayName: s.name?.trim() || `Roll ${s.roll_number}`,
+        identificationMode: s.identification_mode === "quick" ? "quick" : "full",
         rollNumber: s.roll_number,
         schoolClassId: idToString(s.school_class_id),
         classLabel: `${s.school_class.class_name} ${s.school_class.section}`,
@@ -147,7 +149,7 @@ export async function removeRegistrationForExam(
   });
 
   return {
-    studentName: reg.student.name,
+    studentName: reg.student.name?.trim() || `Roll ${reg.student.roll_number}`,
     examSubject: reg.exam.subject,
   };
 }

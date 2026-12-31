@@ -15,6 +15,16 @@ export async function getExamOverviewRows(): Promise<{
     prisma.exam.findMany({
       include: {
         _count: { select: { registrations: true, allocations: true } },
+        exam_classes: {
+          include: { school_class: true },
+          orderBy: [
+            { school_class: { class_name: "asc" } },
+            { school_class: { section: "asc" } },
+          ],
+        },
+        bench_overrides: {
+          include: { bench: { select: { capacity: true } } },
+        },
       },
       orderBy: [{ exam_date: "desc" }, { start_time: "asc" }],
     }),
@@ -26,6 +36,11 @@ export async function getExamOverviewRows(): Promise<{
     const registeredCount = exam._count.registrations;
     const allocatedCount = exam._count.allocations;
     const unallocatedCount = Math.max(registeredCount - allocatedCount, 0);
+    const capacityDelta = exam.bench_overrides.reduce(
+      (sum, o) => sum + (o.override_capacity - o.bench.capacity),
+      0
+    );
+    const effectiveCapacity = Math.max(totalCapacity + capacityDelta, 0);
 
     let status: AllocationStatus;
     let statusLabel: string;
@@ -47,14 +62,21 @@ export async function getExamOverviewRows(): Promise<{
         examDate: formatDbDate(exam.exam_date),
         startTime: formatDbTime(exam.start_time),
         endTime: formatDbTime(exam.end_time),
+        session: exam.session ?? null,
+        eligibleClassIds: exam.exam_classes.map((ec) =>
+          idToString(ec.school_class_id)
+        ),
+        eligibleClassLabels: exam.exam_classes.map(
+          (ec) => `${ec.school_class.class_name} ${ec.school_class.section}`
+        ),
         registeredCount,
         allocatedCount,
       },
       registeredCount,
       allocatedCount,
       unallocatedCount,
-      availableSeats: Math.max(totalCapacity - allocatedCount, 0),
-      totalCapacity,
+      availableSeats: Math.max(effectiveCapacity - allocatedCount, 0),
+      totalCapacity: effectiveCapacity,
       status,
       statusLabel,
     };

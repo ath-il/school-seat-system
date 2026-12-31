@@ -14,9 +14,13 @@ export interface SchoolClassDTO {
   studentCount: number;
 }
 
+export type StudentIdentificationMode = "full" | "quick";
+
 export interface StudentDTO {
   id: string;
-  name: string;
+  name: string | null;
+  displayName: string;
+  identificationMode: StudentIdentificationMode;
   rollNumber: string;
   schoolClassId: string;
   classLabel: string;
@@ -35,6 +39,20 @@ export interface BenchDTO {
   roomName: string;
   benchNumber: number;
   capacity: number;
+  normalCapacity?: number;
+  hasOverride?: boolean;
+  seatPositionsLabel: string;
+}
+
+export interface BenchOverrideDTO {
+  benchId: string;
+  roomId: string;
+  roomName: string;
+  benchNumber: number;
+  normalCapacity: number;
+  overrideCapacity: number | null;
+  effectiveCapacity: number;
+  hasOverride: boolean;
   seatPositionsLabel: string;
 }
 
@@ -46,8 +64,36 @@ export interface ExamDTO {
   examDate: string;
   startTime: string;
   endTime: string;
+  session: string | null;
+  eligibleClassIds: string[];
+  eligibleClassLabels: string[];
   registeredCount: number;
   allocatedCount: number;
+}
+
+export interface TimetableExamSummaryDTO {
+  exam: ExamDTO;
+  eligibleClasses: Array<{
+    id: string;
+    label: string;
+    studentCount: number;
+  }>;
+  eligibleStudentCount: number;
+  registeredCount: number;
+  unregisteredEligibleCount: number;
+  hasConflict: boolean;
+  conflictReasons: string[];
+}
+
+export interface TimetableSessionSummaryDTO {
+  examDate: string;
+  session: string;
+  exams: TimetableExamSummaryDTO[];
+  totalEligibleStudents: number;
+  totalUniqueStudents: number;
+  totalRoomCapacity: number;
+  capacityShortage: number;
+  conflicts: string[];
 }
 
 export interface ExamOverviewRowDTO {
@@ -138,6 +184,38 @@ export interface RoomChartDTO {
   occupiedCount: number;
   emptyCount: number;
   matchingCount: number;
+}
+
+export interface AllocationPreviewAssignmentDTO {
+  studentId: string;
+  studentName: string;
+  rollNumber: string;
+  classLabel: string;
+  benchId: string;
+  roomId: string;
+  roomName: string;
+  benchNumber: number;
+  benchCapacity: number;
+  seatNumber: 1 | 2 | 3;
+}
+
+export interface AllocationPreviewDTO {
+  assignments: AllocationPreviewAssignmentDTO[];
+  benches: Array<{
+    id: string;
+    roomId: string;
+    roomName: string;
+    benchNumber: number;
+    capacity: number;
+  }>;
+  totalRegistered: number;
+  totalCapacity: number;
+  emptySeats: number;
+  roomsUsed: number;
+  benchesUsed: number;
+  sameClassBenches: number;
+  numClasses: number;
+  mixingNote: string;
 }
 
 export interface GenerateAllocationResultDTO {

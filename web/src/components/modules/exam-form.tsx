@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { FieldError, FormError } from "@/components/shared/form-error";
 import { examSchema, extractFieldErrors } from "@/lib/validation/schemas";
 import type { ExamDTO } from "@/types/dto";
@@ -16,9 +17,11 @@ import type { ExamDTO } from "@/types/dto";
 export function ExamForm({
   mode,
   initialData,
+  classes = [],
 }: {
   mode: "create" | "edit";
   initialData?: ExamDTO;
+  classes?: Array<{ id: string; label: string }>;
 }) {
   const router = useRouter();
   const [subject, setSubject] = React.useState(initialData?.subject ?? "");
@@ -27,9 +30,19 @@ export function ExamForm({
     initialData?.startTime ?? "09:00"
   );
   const [endTime, setEndTime] = React.useState(initialData?.endTime ?? "11:00");
+  const [session, setSession] = React.useState(initialData?.session ?? "");
+  const [selectedClassIds, setSelectedClassIds] = React.useState<string[]>(
+    initialData?.eligibleClassIds ?? []
+  );
   const [formError, setFormError] = React.useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string[]>>({});
   const [saving, setSaving] = React.useState(false);
+
+  function toggleClass(id: string, checked: boolean) {
+    setSelectedClassIds((prev) =>
+      checked ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((x) => x !== id)
+    );
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,6 +54,8 @@ export function ExamForm({
       examDate,
       startTime,
       endTime,
+      session: session.trim() || null,
+      classIds: selectedClassIds,
     });
     if (!parsed.success) {
       setFieldErrors(extractFieldErrors(parsed.error));
@@ -132,6 +147,47 @@ export function ExamForm({
               <FieldError errors={fieldErrors.endTime} />
             </div>
           </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="session">Session (optional)</Label>
+            <Input
+              id="session"
+              value={session}
+              onChange={(e) => setSession(e.target.value)}
+              placeholder="e.g. Morning, Afternoon, FN, AN"
+              maxLength={50}
+            />
+            <FieldError errors={fieldErrors.session} />
+          </div>
+
+          {classes.length > 0 ? (
+            <div className="space-y-2">
+              <Label>Eligible Classes (for Timetable)</Label>
+              <div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-secondary/30 p-3 sm:grid-cols-3">
+                {classes.map((cls) => {
+                  const checked = selectedClassIds.includes(cls.id);
+                  const cid = `exam-cls-${cls.id}`;
+                  return (
+                    <label
+                      key={cls.id}
+                      htmlFor={cid}
+                      className="flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <Checkbox
+                        id={cid}
+                        checked={checked}
+                        onCheckedChange={(v) => toggleClass(cls.id, v === true)}
+                      />
+                      <span className="truncate">{cls.label}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Selecting classes lets the Timetable view calculate headcount and sync eligible students automatically.
+              </p>
+            </div>
+          ) : null}
 
           <div className="flex items-center gap-2 pt-2">
             <Button type="submit" disabled={saving}>

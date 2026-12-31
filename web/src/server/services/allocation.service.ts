@@ -18,7 +18,9 @@ import {
   planClassMixedAllocations,
   validateAllocationPlan,
 } from "@/server/services/allocation-planner";
+import { getEffectiveOverrideMapForExam } from "@/server/services/override.service";
 import type {
+  AllocationPreviewDTO,
   AllocationStatus,
   ExamAllocationSummaryDTO,
   GenerateAllocationResultDTO,
@@ -60,11 +62,14 @@ export async function generateAllocationsForExam(
     }
   }
 
-  const benchesRaw = await prisma.bench.findMany({
-    where: roomIdFilter ? { room_id: { in: roomIdFilter } } : undefined,
-    include: { room: true },
-    orderBy: [{ room: { room_name: "asc" } }, { bench_number: "asc" }],
-  });
+  const [benchesRaw, overrideMap] = await Promise.all([
+    prisma.bench.findMany({
+      where: roomIdFilter ? { room_id: { in: roomIdFilter } } : undefined,
+      include: { room: true },
+      orderBy: [{ room: { room_name: "asc" } }, { bench_number: "asc" }],
+    }),
+    getEffectiveOverrideMapForExam(examId),
+  ]);
 
   if (benchesRaw.length === 0) {
     throw new AllocationError(
@@ -74,7 +79,7 @@ export async function generateAllocationsForExam(
 
   const students = registrations.map((reg) => ({
     id: reg.student.id,
-    name: reg.student.name,
+    name: reg.student.name?.trim() || `Roll ${reg.student.roll_number}`,
     rollNumber: reg.student.roll_number,
     schoolClassId: reg.student.school_class_id,
     className: reg.student.school_class.class_name,
@@ -86,7 +91,7 @@ export async function generateAllocationsForExam(
     roomId: b.room_id,
     roomName: b.room.room_name,
     benchNumber: b.bench_number,
-    capacity: b.capacity,
+    capacity: overrideMap.get(b.id.toString()) ?? b.capacity,
   }));
 
   const totalCapacity = benches.reduce((sum, b) => sum + b.capacity, 0);
@@ -154,6 +159,264 @@ export async function generateAllocationsForExam(
   };
 }
 
+export async function previewAllocationsForExam(
+  examIdRaw: string,
+  options: { roomIds?: string[] } = {}
+): Promise<AllocationPreviewDTO> {
+  const examId = parseBigIntId(examIdRaw);
+  if (!examId) throw new NotFoundError("Exam not found.");
+
+  const exam = await prisma.exam.findUnique({ where: { id: examId } });
+  if (!exam) throw new NotFoundError("Exam not found.");
+
+  const registrations = await prisma.examRegistration.findMany({
+    where: { exam_id: examId },
+    include: { student: { include: { school_class: true } } },
+  });
+
+  if (registrations.length === 0) {
+    throw new AllocationError(
+      "No students are registered for this exam. Please register students first."
+    );
+  }
+
+  let roomIdFilter: bigint[] | undefined;
+  if (options.roomIds !== undefined && options.roomIds.length > 0) {
+    roomIdFilter = options.roomIds
+      .map((r) => parseBigIntId(r))
+      .filter((v): v is bigint => v !== null);
+    if (roomIdFilter.length === 0) {
+      throw new AllocationError("Please select at least one room for allocation.");
+    }
+  }
+
+  const [benchesRaw, overrideMap] = await Promise.all([
+    prisma.bench.findMany({
+      where: roomIdFilter ? { room_id: { in: roomIdFilter } } : undefined,
+      include: { room: true },
+      orderBy: [{ room: { room_name: "asc" } }, { bench_number: "asc" }],
+    }),
+    getEffectiveOverrideMapForExam(examId),
+  ]);
+
+  if (benchesRaw.length === 0) {
+    throw new AllocationError(
+      "No benches are available. Please add rooms and benches before allocating seats."
+    );
+  }
+
+  const students = registrations.map((reg) => ({
+    id: reg.student.id,
+    name: reg.student.name?.trim() || `Roll ${reg.student.roll_number}`,
+    rollNumber: reg.student.roll_number,
+    schoolClassId: reg.student.school_class_id,
+    className: reg.student.school_class.class_name,
+    section: reg.student.school_class.section,
+  }));
+
+  const benches = benchesRaw.map((b) => ({
+    id: b.id,
+    roomId: b.room_id,
+    roomName: b.room.room_name,
+    benchNumber: b.bench_number,
+    capacity: overrideMap.get(b.id.toString()) ?? b.capacity,
+  }));
+
+  const totalCapacity = benches.reduce((sum, b) => sum + b.capacity, 0);
+  if (students.length > totalCapacity) {
+    const shortage = students.length - totalCapacity;
+    throw new AllocationError(
+      `Insufficient seating capacity: ${students.length} student(s) registered, but only ${totalCapacity} effective seat(s) available (${shortage} seat(s) short).`
+    );
+  }
+
+  const plan = planClassMixedAllocations(students, benches);
+  validateAllocationPlan(students, benches, plan.assignments);
+
+  const studentMap = new Map(students.map((s) => [s.id.toString(), s]));
+  const benchMap = new Map(benches.map((b) => [b.id.toString(), b]));
+
+  return {
+    assignments: plan.assignments.map((a) => {
+      const s = studentMap.get(a.studentId.toString())!;
+      const b = benchMap.get(a.benchId.toString())!;
+      return {
+        studentId: idToString(a.studentId),
+        studentName: s.name,
+        rollNumber: s.rollNumber,
+        classLabel: `${s.className} ${s.section}`,
+        benchId: idToString(a.benchId),
+        roomId: idToString(a.roomId),
+        roomName: b.roomName,
+        benchNumber: b.benchNumber,
+        benchCapacity: b.capacity,
+        seatNumber: a.seatNumber,
+      };
+    }),
+    benches: benches.map((b) => ({
+      id: idToString(b.id),
+      roomId: idToString(b.roomId),
+      roomName: b.roomName,
+      benchNumber: b.benchNumber,
+      capacity: b.capacity,
+    })),
+    totalRegistered: students.length,
+    totalCapacity,
+    emptySeats: totalCapacity - plan.assignments.length,
+    roomsUsed: plan.roomsUsed,
+    benchesUsed: plan.benchesUsed,
+    sameClassBenches: plan.sameClassBenches,
+    numClasses: plan.numClasses,
+    mixingNote: plan.mixingNote,
+  };
+}
+
+export async function confirmAllocationsForExam(
+  examIdRaw: string,
+  input: {
+    replaceExisting?: boolean;
+    roomIds?: string[];
+    assignments: Array<{ studentId: string; benchId: string; seatNumber: number }>;
+  }
+): Promise<GenerateAllocationResultDTO> {
+  const examId = parseBigIntId(examIdRaw);
+  if (!examId) throw new NotFoundError("Exam not found.");
+
+  const exam = await prisma.exam.findUnique({ where: { id: examId } });
+  if (!exam) throw new NotFoundError("Exam not found.");
+
+  const [registrations, benchesRaw, overrideMap] = await Promise.all([
+    prisma.examRegistration.findMany({
+      where: { exam_id: examId },
+      include: { student: { include: { school_class: true } } },
+    }),
+    prisma.bench.findMany({
+      include: { room: true },
+      orderBy: [{ room: { room_name: "asc" } }, { bench_number: "asc" }],
+    }),
+    getEffectiveOverrideMapForExam(examId),
+  ]);
+
+  if (registrations.length === 0) {
+    throw new AllocationError(
+      "No students are registered for this exam. Please register students first."
+    );
+  }
+
+  const students = registrations.map((reg) => ({
+    id: reg.student.id,
+    name: reg.student.name?.trim() || `Roll ${reg.student.roll_number}`,
+    rollNumber: reg.student.roll_number,
+    schoolClassId: reg.student.school_class_id,
+    className: reg.student.school_class.class_name,
+    section: reg.student.school_class.section,
+  }));
+
+  const benches = benchesRaw.map((b) => ({
+    id: b.id,
+    roomId: b.room_id,
+    roomName: b.room.room_name,
+    benchNumber: b.bench_number,
+    capacity: overrideMap.get(b.id.toString()) ?? b.capacity,
+  }));
+
+  const benchMap = new Map(benches.map((b) => [b.id.toString(), b]));
+  const planned = input.assignments.map((a) => {
+    const sid = parseBigIntId(a.studentId);
+    const bid = parseBigIntId(a.benchId);
+    if (!sid || !bid) {
+      throw new AllocationError("Invalid student or bench ID in allocation plan.");
+    }
+    const bench = benchMap.get(bid.toString());
+    if (!bench) {
+      throw new AllocationError("Attempted to allocate a student to an unknown bench.");
+    }
+    return {
+      studentId: sid,
+      benchId: bid,
+      roomId: bench.roomId,
+      seatNumber: a.seatNumber as 1 | 2 | 3,
+    };
+  });
+
+  validateAllocationPlan(students, benches, planned);
+
+  const studentClassMap = new Map(
+    students.map((s) => [s.id.toString(), s.schoolClassId.toString()])
+  );
+  const benchClasses = new Map<string, string[]>();
+  const distinctClasses = new Set<string>();
+  const roomsUsedSet = new Set<string>();
+  const benchesUsedSet = new Set<string>();
+
+  for (const p of planned) {
+    const bKey = p.benchId.toString();
+    const cid = studentClassMap.get(p.studentId.toString())!;
+    distinctClasses.add(cid);
+    roomsUsedSet.add(p.roomId.toString());
+    benchesUsedSet.add(bKey);
+    const list = benchClasses.get(bKey) ?? [];
+    list.push(cid);
+    benchClasses.set(bKey, list);
+  }
+
+  let sameClassBenches = 0;
+  for (const cids of benchClasses.values()) {
+    if (cids.length !== new Set(cids).size) sameClassBenches += 1;
+  }
+
+  const totalCapacity = benches.reduce((sum, b) => sum + b.capacity, 0);
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM core_exam WHERE id = ${examId} FOR UPDATE`;
+
+      const existingCount = await tx.allocation.count({
+        where: { exam_id: examId },
+      });
+
+      if (existingCount > 0 && !input.replaceExisting) {
+        throw new AllocationError(
+          `This exam already has ${existingCount} existing allocation(s). Confirm replacement to overwrite them.`
+        );
+      }
+
+      if (existingCount > 0) {
+        await tx.allocation.deleteMany({ where: { exam_id: examId } });
+      }
+
+      await tx.allocation.createMany({
+        data: planned.map((a) => ({
+          exam_id: examId,
+          student_id: a.studentId,
+          bench_id: a.benchId,
+          seat_number: a.seatNumber,
+        })),
+      });
+    });
+  } catch (err) {
+    if (err instanceof AllocationError) throw err;
+    if (isPrismaErrorCode(err, "P2002")) {
+      throw new AllocationError(
+        "A database constraint conflict occurred while saving allocations. No partial allocation was saved."
+      );
+    }
+    throw err;
+  }
+
+  return {
+    createdCount: planned.length,
+    totalRegistered: students.length,
+    totalCapacity,
+    emptySeats: totalCapacity - planned.length,
+    roomsUsed: roomsUsedSet.size,
+    benchesUsed: benchesUsedSet.size,
+    sameClassBenches,
+    numClasses: distinctClasses.size,
+    mixingNote: buildMixingNote(distinctClasses.size, sameClassBenches),
+  };
+}
+
 export async function clearAllocationsForExam(
   examIdRaw: string
 ): Promise<{ deletedCount: number; examSubject: string }> {
@@ -177,7 +440,7 @@ export async function getExamAllocationSummary(
   const examId = parseBigIntId(examIdRaw);
   if (!examId) throw new NotFoundError("Exam not found.");
 
-  const [registrations, allocations, rooms, capAgg] = await Promise.all([
+  const [registrations, allocations, rooms, overrideMap] = await Promise.all([
     prisma.examRegistration.findMany({
       where: { exam_id: examId },
       include: { student: { include: { school_class: true } } },
@@ -190,10 +453,10 @@ export async function getExamAllocationSummary(
       },
     }),
     prisma.room.findMany({
-      include: { benches: { select: { capacity: true } } },
+      include: { benches: { select: { id: true, capacity: true } } },
       orderBy: { room_name: "asc" },
     }),
-    prisma.bench.aggregate({ _sum: { capacity: true } }),
+    getEffectiveOverrideMapForExam(examId),
   ]);
 
   const allocatedIds = new Set(allocations.map((a) => a.student_id.toString()));
@@ -203,6 +466,11 @@ export async function getExamAllocationSummary(
     .map((r) => ({
       id: idToString(r.student.id),
       name: r.student.name,
+      displayName: r.student.name?.trim() || `Roll ${r.student.roll_number}`,
+      identificationMode:
+        r.student.identification_mode === "quick"
+          ? ("quick" as const)
+          : ("full" as const),
       rollNumber: r.student.roll_number,
       schoolClassId: idToString(r.student.school_class_id),
       classLabel: `${r.student.school_class.class_name} ${r.student.school_class.section}`,
@@ -213,7 +481,15 @@ export async function getExamAllocationSummary(
       return compareNaturalRoll(a.rollNumber, b.rollNumber);
     });
 
-  const totalCapacity = capAgg._sum.capacity ?? 0;
+  const totalCapacity = rooms.reduce(
+    (sum, r) =>
+      sum +
+      r.benches.reduce(
+        (bSum, b) => bSum + (overrideMap.get(b.id.toString()) ?? b.capacity),
+        0
+      ),
+    0
+  );
   const totalRegistered = registrations.length;
   const totalAllocated = allocations.length;
 
@@ -243,7 +519,10 @@ export async function getExamAllocationSummary(
   }
 
   const roomUtilization: RoomUtilizationDTO[] = rooms.map((room) => {
-    const capacity = room.benches.reduce((sum, b) => sum + b.capacity, 0);
+    const capacity = room.benches.reduce(
+      (sum, b) => sum + (overrideMap.get(b.id.toString()) ?? b.capacity),
+      0
+    );
     const occupied = allocatedPerRoom.get(room.id.toString()) ?? 0;
     const pct = capacity > 0 ? Math.round((occupied / capacity) * 1000) / 10 : 0;
 
@@ -305,7 +584,7 @@ export async function getRoomWiseChartData(
   const roomIdParsed = filters.roomId ? parseBigIntId(filters.roomId) : null;
   const classIdFilter = filters.classId?.trim() || null;
 
-  const [benches, allocations] = await Promise.all([
+  const [benches, allocations, overrideMap] = await Promise.all([
     prisma.bench.findMany({
       where: roomIdParsed ? { room_id: roomIdParsed } : undefined,
       include: { room: true },
@@ -318,6 +597,7 @@ export async function getRoomWiseChartData(
         bench: { include: { room: true } },
       },
     }),
+    getEffectiveOverrideMapForExam(examId),
   ]);
 
   const allocMap = new Map<string, (typeof allocations)[number]>();
@@ -347,11 +627,14 @@ export async function getRoomWiseChartData(
       roomsMap.set(rKey, entry);
     }
 
-    entry.room.benchCount += 1;
-    entry.room.totalCapacity += bench.capacity;
-    entry.totalCapacity += bench.capacity;
+    const overrideCap = overrideMap.get(bench.id.toString());
+    const effectiveCapacity = overrideCap ?? bench.capacity;
 
-    const activePositions = new Set(getSeatPositions(bench.capacity));
+    entry.room.benchCount += 1;
+    entry.room.totalCapacity += effectiveCapacity;
+    entry.totalCapacity += effectiveCapacity;
+
+    const activePositions = new Set(getSeatPositions(effectiveCapacity));
     const seenClasses = new Set<string>();
     let hasSameClass = false;
     const seats: SeatSlotDTO[] = [];
@@ -397,7 +680,8 @@ export async function getRoomWiseChartData(
           allocation: {
             id: idToString(alloc.id),
             studentId: idToString(alloc.student_id),
-            studentName: alloc.student.name,
+            studentName:
+              alloc.student.name?.trim() || `Roll ${alloc.student.roll_number}`,
             rollNumber: alloc.student.roll_number,
             schoolClassId: cid,
             classLabel: `${alloc.student.school_class.class_name} ${alloc.student.school_class.section}`,
@@ -412,8 +696,10 @@ export async function getRoomWiseChartData(
         roomId: rKey,
         roomName: bench.room.room_name,
         benchNumber: bench.bench_number,
-        capacity: bench.capacity,
-        seatPositionsLabel: seatPositionsLabel(bench.capacity),
+        capacity: effectiveCapacity,
+        normalCapacity: bench.capacity,
+        hasOverride: overrideCap !== undefined,
+        seatPositionsLabel: seatPositionsLabel(effectiveCapacity),
       },
       seats,
       hasSameClass,
@@ -471,7 +757,7 @@ export async function getStudentAllocationListRows(
       benchNumber: a.bench.bench_number,
       seatNumber: a.seat_number,
       rollNumber: a.student.roll_number,
-      studentName: a.student.name,
+      studentName: a.student.name?.trim() || `Roll ${a.student.roll_number}`,
       classLabel: `${a.student.school_class.class_name} ${a.student.school_class.section}`,
     })),
   };

@@ -74,6 +74,13 @@ Legacy Django code (`config/`, `core/`, `manage.py`, `requirements.txt`, `venv/`
 
 - [Architecture](./docs/architecture.md)
 - [Database Schema](./docs/database_schema.md)
+- [Database Changes (Enhancements)](./docs/DATABASE_CHANGES.md)
+- [Quick Student Identification](./docs/QUICK_IDENTIFICATION.md)
+- [Room & Bench Configuration](./docs/ROOM_BENCH_CONFIGURATION.md)
+- [Timetable Integration](./docs/TIMETABLE_INTEGRATION.md)
+- [Seating Algorithm](./docs/SEATING_ALGORITHM.md)
+- [Testing Guide](./docs/TESTING.md)
+- [Development Progress](./docs/DEVELOPMENT_PROGRESS.md)
 - [Database Migration Log](./docs/database_migration.md)
 - [Django Feature Inventory](./docs/django_feature_inventory.md)
 - [Migration Progress](./docs/migration_progress.md)

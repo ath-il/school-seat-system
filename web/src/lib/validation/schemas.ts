@@ -56,6 +56,22 @@ export const studentSchema = z.object({
   schoolClassId: numericIdString,
 });
 
+export const quickStudentSchema = z.object({
+  rollNumber: z
+    .string()
+    .trim()
+    .min(1, "Roll number is required.")
+    .max(20, "Roll number must be 20 characters or fewer."),
+  schoolClassId: numericIdString,
+});
+
+export const quickStudentBulkSchema = z.object({
+  entries: z
+    .array(quickStudentSchema)
+    .min(1, "Please provide at least one student entry.")
+    .max(500, "Cannot import more than 500 students in a single batch."),
+});
+
 export const roomSchema = z.object({
   roomName: z
     .string()
@@ -77,6 +93,24 @@ export const benchSchema = z.object({
     .max(3, "Bench capacity must be between 1 and 3."),
 });
 
+export const bulkBenchSchema = z.object({
+  roomId: numericIdString,
+  benchNumbers: z
+    .array(
+      z.coerce
+        .number()
+        .int("Bench number must be a whole number.")
+        .min(1, "Bench number must be at least 1.")
+    )
+    .min(1, "Please provide at least one bench number.")
+    .max(200, "Cannot create more than 200 benches in a single batch."),
+  capacity: z.coerce
+    .number()
+    .int("Capacity must be a whole number.")
+    .min(1, "Bench capacity must be between 1 and 3.")
+    .max(3, "Bench capacity must be between 1 and 3."),
+});
+
 export const examSchema = z
   .object({
     subject: z
@@ -87,11 +121,22 @@ export const examSchema = z
     examDate: isoDateSchema,
     startTime: time24Schema,
     endTime: time24Schema,
+    session: z
+      .string()
+      .trim()
+      .max(50, "Session must be 50 characters or fewer.")
+      .optional()
+      .nullable(),
+    classIds: z.array(numericIdString).optional(),
   })
   .refine((data) => data.endTime > data.startTime, {
     message: "End time must be later than start time.",
     path: ["endTime"],
   });
+
+export const examClassesSchema = z.object({
+  classIds: z.array(numericIdString),
+});
 
 export const bulkRegistrationSchema = z.object({
   studentIds: z
@@ -101,6 +146,29 @@ export const bulkRegistrationSchema = z.object({
 
 export const allocationRequestSchema = z.object({
   roomIds: z.array(numericIdString).optional(),
+});
+
+export const allocationConfirmSchema = z.object({
+  replaceExisting: z.boolean().optional(),
+  roomIds: z.array(numericIdString).optional(),
+  assignments: z
+    .array(
+      z.object({
+        studentId: numericIdString,
+        benchId: numericIdString,
+        seatNumber: z.coerce.number().int().min(1).max(3),
+      })
+    )
+    .min(1, "At least one assignment is required."),
+});
+
+export const benchOverrideSchema = z.object({
+  benchId: numericIdString,
+  overrideCapacity: z.coerce
+    .number()
+    .int("Override capacity must be a whole number.")
+    .min(1, "Override capacity must be between 1 and 3.")
+    .max(3, "Override capacity must be between 1 and 3."),
 });
 
 export function extractFieldErrors(error: z.ZodError): Record<string, string[]> {

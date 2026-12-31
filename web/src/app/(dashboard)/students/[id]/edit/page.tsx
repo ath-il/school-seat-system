@@ -25,7 +25,7 @@ export default async function EditStudentPage({
   return (
     <div>
       <PageHeader
-        title={`Edit Student — ${student.name}`}
+        title={`Edit Student — ${student.displayName}`}
         description="Update student name, roll number, or assigned class."
       />
       <StudentForm mode="edit" classes={classes} initialData={student} />

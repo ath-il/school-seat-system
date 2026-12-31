@@ -129,6 +129,84 @@ export async function createBench(input: {
   }
 }
 
+export async function bulkCreateBenches(input: {
+  roomId: string;
+  benchNumbers: number[];
+  capacity: number;
+}): Promise<{ createdCount: number; items: BenchDTO[] }> {
+  const roomId = parseBigIntId(input.roomId);
+  if (!roomId) {
+    throw new ValidationError("Please select a valid room.", {
+      roomId: ["Please select a valid room."],
+    });
+  }
+
+  const room = await prisma.room.findUnique({ where: { id: roomId } });
+  if (!room) {
+    throw new ValidationError("Selected room does not exist.", {
+      roomId: ["Selected room does not exist."],
+    });
+  }
+
+  const uniqueNumbers = Array.from(new Set(input.benchNumbers)).sort(
+    (a, b) => a - b
+  );
+  if (uniqueNumbers.length === 0) {
+    throw new ValidationError("Please provide at least one bench number.");
+  }
+
+  const existing = await prisma.bench.findMany({
+    where: { room_id: roomId, bench_number: { in: uniqueNumbers } },
+    select: { bench_number: true },
+  });
+  if (existing.length > 0) {
+    const conflicts = existing
+      .map((b) => b.bench_number)
+      .sort((a, b) => a - b)
+      .join(", ");
+    throw new ConflictError(
+      `Bench(es) already exist in ${room.room_name}: ${conflicts}.`
+    );
+  }
+
+  try {
+    const createdRows = await prisma.$transaction(async (tx) => {
+      const rows = [];
+      for (const num of uniqueNumbers) {
+        const created = await tx.bench.create({
+          data: {
+            room_id: roomId,
+            bench_number: num,
+            capacity: input.capacity,
+          },
+          include: { room: true },
+        });
+        rows.push(created);
+      }
+      return rows;
+    });
+
+    return {
+      createdCount: createdRows.length,
+      items: createdRows.map((row) => ({
+        id: idToString(row.id),
+        roomId: idToString(row.room_id),
+        roomName: row.room.room_name,
+        benchNumber: row.bench_number,
+        capacity: row.capacity,
+        seatPositionsLabel: seatPositionsLabel(row.capacity),
+      })),
+    };
+  } catch (err) {
+    if (isPrismaErrorCode(err, "P2002")) {
+      throw new ConflictError(
+        `One or more benches already exist in ${room.room_name}. No benches were created.`
+      );
+    }
+    throw err;
+  }
+}
+
 export async function updateBench(
   idRaw: string,
   input: { roomId: string; benchNumber: number; capacity: number }

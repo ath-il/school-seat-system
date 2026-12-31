@@ -15,6 +15,26 @@ export interface StudentListQuery {
   pageSize?: number;
 }
 
+function toStudentDTO(row: {
+  id: bigint;
+  name: string | null;
+  roll_number: string;
+  identification_mode: string;
+  school_class_id: bigint;
+  school_class: { class_name: string; section: string };
+}): StudentDTO {
+  const mode = row.identification_mode === "quick" ? "quick" : "full";
+  return {
+    id: idToString(row.id),
+    name: row.name,
+    displayName: row.name?.trim() || `Roll ${row.roll_number}`,
+    identificationMode: mode,
+    rollNumber: row.roll_number,
+    schoolClassId: idToString(row.school_class_id),
+    classLabel: `${row.school_class.class_name} ${row.school_class.section}`,
+  };
+}
+
 export async function listStudents(
   query: StudentListQuery = {}
 ): Promise<PaginatedResult<StudentDTO>> {
@@ -51,13 +71,7 @@ export async function listStudents(
   ]);
 
   return {
-    items: rows.map((row) => ({
-      id: idToString(row.id),
-      name: row.name,
-      rollNumber: row.roll_number,
-      schoolClassId: idToString(row.school_class_id),
-      classLabel: `${row.school_class.class_name} ${row.school_class.section}`,
-    })),
+    items: rows.map(toStudentDTO),
     total,
     page,
     pageSize,
@@ -75,13 +89,7 @@ export async function getStudentById(idRaw: string): Promise<StudentDTO> {
   });
   if (!row) throw new NotFoundError("Student not found.");
 
-  return {
-    id: idToString(row.id),
-    name: row.name,
-    rollNumber: row.roll_number,
-    schoolClassId: idToString(row.school_class_id),
-    classLabel: `${row.school_class.class_name} ${row.school_class.section}`,
-  };
+  return toStudentDTO(row);
 }
 
 export async function createStudent(input: {
@@ -110,18 +118,13 @@ export async function createStudent(input: {
       data: {
         name: input.name.trim(),
         roll_number: input.rollNumber.trim(),
+        identification_mode: "full",
         school_class_id: schoolClassId,
       },
       include: { school_class: true },
     });
 
-    return {
-      id: idToString(created.id),
-      name: created.name,
-      rollNumber: created.roll_number,
-      schoolClassId: idToString(created.school_class_id),
-      classLabel: `${created.school_class.class_name} ${created.school_class.section}`,
-    };
+    return toStudentDTO(created);
   } catch (err) {
     if (isPrismaErrorCode(err, "P2002")) {
       throw new ConflictError(
@@ -131,6 +134,154 @@ export async function createStudent(input: {
             `Roll number '${input.rollNumber.trim()}' already exists in this class.`,
           ],
         }
+      );
+    }
+    throw err;
+  }
+}
+
+export async function createQuickStudent(input: {
+  rollNumber: string;
+  schoolClassId: string;
+}): Promise<StudentDTO> {
+  const schoolClassId = parseBigIntId(input.schoolClassId);
+  if (!schoolClassId) {
+    throw new ValidationError("Please select a valid class.", {
+      schoolClassId: ["Please select a valid class."],
+    });
+  }
+
+  const cls = await prisma.schoolClass.findUnique({
+    where: { id: schoolClassId },
+  });
+  if (!cls) {
+    throw new ValidationError("Selected class does not exist.", {
+      schoolClassId: ["Selected class does not exist."],
+    });
+  }
+
+  const rollNumber = input.rollNumber.trim();
+  try {
+    const created = await prisma.student.create({
+      data: {
+        name: null,
+        roll_number: rollNumber,
+        identification_mode: "quick",
+        school_class_id: schoolClassId,
+      },
+      include: { school_class: true },
+    });
+
+    return toStudentDTO(created);
+  } catch (err) {
+    if (isPrismaErrorCode(err, "P2002")) {
+      throw new ConflictError(
+        `Student with roll number '${rollNumber}' already exists in Class ${cls.class_name} ${cls.section}.`,
+        {
+          rollNumber: [
+            `Roll number '${rollNumber}' already exists in this class.`,
+          ],
+        }
+      );
+    }
+    throw err;
+  }
+}
+
+export async function bulkCreateQuickStudents(
+  entries: Array<{ rollNumber: string; schoolClassId: string }>
+): Promise<{ createdCount: number; items: StudentDTO[] }> {
+  if (entries.length === 0) {
+    throw new ValidationError("Please provide at least one student entry.");
+  }
+
+  const normalized = entries.map((e, idx) => ({
+    index: idx,
+    rollNumber: e.rollNumber.trim(),
+    schoolClassIdRaw: e.schoolClassId.trim(),
+    schoolClassId: parseBigIntId(e.schoolClassId),
+  }));
+
+  const invalidRow = normalized.find((r) => !r.schoolClassId || !r.rollNumber);
+  if (invalidRow) {
+    throw new ValidationError(
+      `Row ${invalidRow.index + 1}: Roll number and valid class are required.`
+    );
+  }
+
+  // Detect duplicate (classId, rollNumber) within the batch itself
+  const seenKeys = new Set<string>();
+  for (const row of normalized) {
+    const key = `${row.schoolClassId!.toString()}:${row.rollNumber.toLowerCase()}`;
+    if (seenKeys.has(key)) {
+      throw new ConflictError(
+        `Duplicate roll number '${row.rollNumber}' found in the same class within your batch (row ${row.index + 1}).`
+      );
+    }
+    seenKeys.add(key);
+  }
+
+  const uniqueClassIds = Array.from(
+    new Set(normalized.map((r) => r.schoolClassId!))
+  );
+  const classes = await prisma.schoolClass.findMany({
+    where: { id: { in: uniqueClassIds } },
+  });
+  const classMap = new Map(classes.map((c) => [c.id.toString(), c]));
+
+  for (const row of normalized) {
+    if (!classMap.has(row.schoolClassId!.toString())) {
+      throw new ValidationError(
+        `Row ${row.index + 1}: Selected class does not exist.`
+      );
+    }
+  }
+
+  // Check existing students in those classes
+  const existing = await prisma.student.findMany({
+    where: { school_class_id: { in: uniqueClassIds } },
+    select: { school_class_id: true, roll_number: true },
+  });
+  const existingKeys = new Set(
+    existing.map((s) => `${s.school_class_id.toString()}:${s.roll_number}`)
+  );
+
+  for (const row of normalized) {
+    const key = `${row.schoolClassId!.toString()}:${row.rollNumber}`;
+    if (existingKeys.has(key)) {
+      const cls = classMap.get(row.schoolClassId!.toString())!;
+      throw new ConflictError(
+        `Roll number '${row.rollNumber}' already exists in Class ${cls.class_name} ${cls.section} (row ${row.index + 1}).`
+      );
+    }
+  }
+
+  try {
+    const createdRows = await prisma.$transaction(async (tx) => {
+      const results = [];
+      for (const row of normalized) {
+        const created = await tx.student.create({
+          data: {
+            name: null,
+            roll_number: row.rollNumber,
+            identification_mode: "quick",
+            school_class_id: row.schoolClassId!,
+          },
+          include: { school_class: true },
+        });
+        results.push(created);
+      }
+      return results;
+    });
+
+    return {
+      createdCount: createdRows.length,
+      items: createdRows.map(toStudentDTO),
+    };
+  } catch (err) {
+    if (isPrismaErrorCode(err, "P2002")) {
+      throw new ConflictError(
+        "A duplicate roll number within the same class was detected. No students were saved."
       );
     }
     throw err;
@@ -168,18 +319,13 @@ export async function updateStudent(
       data: {
         name: input.name.trim(),
         roll_number: input.rollNumber.trim(),
+        identification_mode: "full",
         school_class_id: schoolClassId,
       },
       include: { school_class: true },
     });
 
-    return {
-      id: idToString(updated.id),
-      name: updated.name,
-      rollNumber: updated.roll_number,
-      schoolClassId: idToString(updated.school_class_id),
-      classLabel: `${updated.school_class.class_name} ${updated.school_class.section}`,
-    };
+    return toStudentDTO(updated);
   } catch (err) {
     if (isPrismaErrorCode(err, "P2002")) {
       throw new ConflictError(
@@ -210,5 +356,5 @@ export async function deleteStudent(idRaw: string): Promise<{ name: string }> {
     await tx.student.delete({ where: { id } });
   });
 
-  return { name: existing.name };
+  return { name: existing.name ?? `Roll ${existing.roll_number}` };
 }

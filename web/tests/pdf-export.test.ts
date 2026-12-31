@@ -15,6 +15,9 @@ const exam: ExamDTO = {
   examDate: "2026-12-30",
   startTime: "09:00",
   endTime: "11:00",
+  session: "Morning",
+  eligibleClassIds: [],
+  eligibleClassLabels: [],
   registeredCount: 2,
   allocatedCount: 2,
 };

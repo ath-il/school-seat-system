@@ -18,6 +18,36 @@ export interface ExamListQuery {
   pageSize?: number;
 }
 
+function mapExamDTO(row: {
+  id: bigint;
+  subject: string;
+  exam_date: Date;
+  start_time: Date;
+  end_time: Date;
+  session: string | null;
+  exam_classes?: Array<{
+    school_class_id: bigint;
+    school_class: { class_name: string; section: string };
+  }>;
+  _count?: { registrations: number; allocations: number };
+}): ExamDTO {
+  const classes = row.exam_classes ?? [];
+  return {
+    id: idToString(row.id),
+    subject: row.subject,
+    examDate: formatDbDate(row.exam_date),
+    startTime: formatDbTime(row.start_time),
+    endTime: formatDbTime(row.end_time),
+    session: row.session ?? null,
+    eligibleClassIds: classes.map((ec) => idToString(ec.school_class_id)),
+    eligibleClassLabels: classes.map(
+      (ec) => `${ec.school_class.class_name} ${ec.school_class.section}`
+    ),
+    registeredCount: row._count?.registrations ?? 0,
+    allocatedCount: row._count?.allocations ?? 0,
+  };
+}
+
 export interface ExamListResult extends PaginatedResult<ExamDTO> {
   invalidDateWarning?: string;
 }
@@ -52,6 +82,13 @@ export async function listExams(
       where,
       include: {
         _count: { select: { registrations: true, allocations: true } },
+        exam_classes: {
+          include: { school_class: true },
+          orderBy: [
+            { school_class: { class_name: "asc" } },
+            { school_class: { section: "asc" } },
+          ],
+        },
       },
       orderBy: [{ exam_date: "desc" }, { start_time: "asc" }],
       skip: (page - 1) * pageSize,
@@ -60,15 +97,7 @@ export async function listExams(
   ]);
 
   return {
-    items: rows.map((row) => ({
-      id: idToString(row.id),
-      subject: row.subject,
-      examDate: formatDbDate(row.exam_date),
-      startTime: formatDbTime(row.start_time),
-      endTime: formatDbTime(row.end_time),
-      registeredCount: row._count.registrations,
-      allocatedCount: row._count.allocations,
-    })),
+    items: rows.map(mapExamDTO),
     total,
     page,
     pageSize,
@@ -85,19 +114,18 @@ export async function getExamById(idRaw: string): Promise<ExamDTO> {
     where: { id },
     include: {
       _count: { select: { registrations: true, allocations: true } },
+      exam_classes: {
+        include: { school_class: true },
+        orderBy: [
+          { school_class: { class_name: "asc" } },
+          { school_class: { section: "asc" } },
+        ],
+      },
     },
   });
   if (!row) throw new NotFoundError("Exam not found.");
 
-  return {
-    id: idToString(row.id),
-    subject: row.subject,
-    examDate: formatDbDate(row.exam_date),
-    startTime: formatDbTime(row.start_time),
-    endTime: formatDbTime(row.end_time),
-    registeredCount: row._count.registrations,
-    allocatedCount: row._count.allocations,
-  };
+  return mapExamDTO(row);
 }
 
 export async function createExam(input: {
@@ -105,6 +133,8 @@ export async function createExam(input: {
   examDate: string;
   startTime: string;
   endTime: string;
+  session?: string | null;
+  classIds?: string[];
 }): Promise<ExamDTO> {
   if (input.endTime <= input.startTime) {
     throw new ValidationError("End time must be later than start time.", {
@@ -112,24 +142,45 @@ export async function createExam(input: {
     });
   }
 
-  const created = await prisma.exam.create({
-    data: {
-      subject: input.subject.trim(),
-      exam_date: parseDbDate(input.examDate),
-      start_time: parseDbTime(input.startTime),
-      end_time: parseDbTime(input.endTime),
-    },
+  const classIdsParsed = Array.from(
+    new Set(
+      (input.classIds ?? [])
+        .map((c) => parseBigIntId(c))
+        .filter((v): v is bigint => v !== null)
+    )
+  );
+
+  const created = await prisma.$transaction(async (tx) => {
+    const exam = await tx.exam.create({
+      data: {
+        subject: input.subject.trim(),
+        exam_date: parseDbDate(input.examDate),
+        start_time: parseDbTime(input.startTime),
+        end_time: parseDbTime(input.endTime),
+        session: input.session?.trim() || null,
+      },
+    });
+
+    if (classIdsParsed.length > 0) {
+      await tx.examClass.createMany({
+        data: classIdsParsed.map((cid) => ({
+          exam_id: exam.id,
+          school_class_id: cid,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    return tx.exam.findUniqueOrThrow({
+      where: { id: exam.id },
+      include: {
+        _count: { select: { registrations: true, allocations: true } },
+        exam_classes: { include: { school_class: true } },
+      },
+    });
   });
 
-  return {
-    id: idToString(created.id),
-    subject: created.subject,
-    examDate: formatDbDate(created.exam_date),
-    startTime: formatDbTime(created.start_time),
-    endTime: formatDbTime(created.end_time),
-    registeredCount: 0,
-    allocatedCount: 0,
-  };
+  return mapExamDTO(created);
 }
 
 export async function updateExam(
@@ -139,6 +190,8 @@ export async function updateExam(
     examDate: string;
     startTime: string;
     endTime: string;
+    session?: string | null;
+    classIds?: string[];
   }
 ): Promise<ExamDTO> {
   const id = parseBigIntId(idRaw);
@@ -153,28 +206,58 @@ export async function updateExam(
     });
   }
 
-  const updated = await prisma.exam.update({
-    where: { id },
-    data: {
-      subject: input.subject.trim(),
-      exam_date: parseDbDate(input.examDate),
-      start_time: parseDbTime(input.startTime),
-      end_time: parseDbTime(input.endTime),
-    },
-    include: {
-      _count: { select: { registrations: true, allocations: true } },
-    },
+  const classIdsParsed =
+    input.classIds !== undefined
+      ? Array.from(
+          new Set(
+            input.classIds
+              .map((c) => parseBigIntId(c))
+              .filter((v): v is bigint => v !== null)
+          )
+        )
+      : undefined;
+
+  const updated = await prisma.$transaction(async (tx) => {
+    await tx.exam.update({
+      where: { id },
+      data: {
+        subject: input.subject.trim(),
+        exam_date: parseDbDate(input.examDate),
+        start_time: parseDbTime(input.startTime),
+        end_time: parseDbTime(input.endTime),
+        session: input.session !== undefined ? input.session?.trim() || null : undefined,
+      },
+    });
+
+    if (classIdsParsed !== undefined) {
+      await tx.examClass.deleteMany({ where: { exam_id: id } });
+      if (classIdsParsed.length > 0) {
+        await tx.examClass.createMany({
+          data: classIdsParsed.map((cid) => ({
+            exam_id: id,
+            school_class_id: cid,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    }
+
+    return tx.exam.findUniqueOrThrow({
+      where: { id },
+      include: {
+        _count: { select: { registrations: true, allocations: true } },
+        exam_classes: {
+          include: { school_class: true },
+          orderBy: [
+            { school_class: { class_name: "asc" } },
+            { school_class: { section: "asc" } },
+          ],
+        },
+      },
+    });
   });
 
-  return {
-    id: idToString(updated.id),
-    subject: updated.subject,
-    examDate: formatDbDate(updated.exam_date),
-    startTime: formatDbTime(updated.start_time),
-    endTime: formatDbTime(updated.end_time),
-    registeredCount: updated._count.registrations,
-    allocatedCount: updated._count.allocations,
-  };
+  return mapExamDTO(updated);
 }
 
 export async function deleteExam(idRaw: string): Promise<{ subject: string }> {

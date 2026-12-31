@@ -45,6 +45,16 @@ export type Bench = $Result.DefaultSelection<Prisma.$BenchPayload>
  */
 export type Exam = $Result.DefaultSelection<Prisma.$ExamPayload>
 /**
+ * Model ExamBenchOverride
+ * 
+ */
+export type ExamBenchOverride = $Result.DefaultSelection<Prisma.$ExamBenchOverridePayload>
+/**
+ * Model ExamClass
+ * 
+ */
+export type ExamClass = $Result.DefaultSelection<Prisma.$ExamClassPayload>
+/**
  * Model ExamRegistration
  * 
  */
@@ -235,6 +245,26 @@ export class PrismaClient<
     * ```
     */
   get exam(): Prisma.ExamDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.examBenchOverride`: Exposes CRUD operations for the **ExamBenchOverride** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExamBenchOverrides
+    * const examBenchOverrides = await prisma.examBenchOverride.findMany()
+    * ```
+    */
+  get examBenchOverride(): Prisma.ExamBenchOverrideDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.examClass`: Exposes CRUD operations for the **ExamClass** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExamClasses
+    * const examClasses = await prisma.examClass.findMany()
+    * ```
+    */
+  get examClass(): Prisma.ExamClassDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.examRegistration`: Exposes CRUD operations for the **ExamRegistration** model.
@@ -708,6 +738,8 @@ export namespace Prisma {
     Room: 'Room',
     Bench: 'Bench',
     Exam: 'Exam',
+    ExamBenchOverride: 'ExamBenchOverride',
+    ExamClass: 'ExamClass',
     ExamRegistration: 'ExamRegistration',
     Allocation: 'Allocation'
   };
@@ -725,7 +757,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "auth_user" | "schoolClass" | "student" | "room" | "bench" | "exam" | "examRegistration" | "allocation"
+      modelProps: "auth_user" | "schoolClass" | "student" | "room" | "bench" | "exam" | "examBenchOverride" | "examClass" | "examRegistration" | "allocation"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1173,6 +1205,154 @@ export namespace Prisma {
           }
         }
       }
+      ExamBenchOverride: {
+        payload: Prisma.$ExamBenchOverridePayload<ExtArgs>
+        fields: Prisma.ExamBenchOverrideFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExamBenchOverrideFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExamBenchOverrideFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          findFirst: {
+            args: Prisma.ExamBenchOverrideFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExamBenchOverrideFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          findMany: {
+            args: Prisma.ExamBenchOverrideFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>[]
+          }
+          create: {
+            args: Prisma.ExamBenchOverrideCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          createMany: {
+            args: Prisma.ExamBenchOverrideCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExamBenchOverrideCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>[]
+          }
+          delete: {
+            args: Prisma.ExamBenchOverrideDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          update: {
+            args: Prisma.ExamBenchOverrideUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          deleteMany: {
+            args: Prisma.ExamBenchOverrideDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExamBenchOverrideUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExamBenchOverrideUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>[]
+          }
+          upsert: {
+            args: Prisma.ExamBenchOverrideUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamBenchOverridePayload>
+          }
+          aggregate: {
+            args: Prisma.ExamBenchOverrideAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExamBenchOverride>
+          }
+          groupBy: {
+            args: Prisma.ExamBenchOverrideGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExamBenchOverrideGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExamBenchOverrideCountArgs<ExtArgs>
+            result: $Utils.Optional<ExamBenchOverrideCountAggregateOutputType> | number
+          }
+        }
+      }
+      ExamClass: {
+        payload: Prisma.$ExamClassPayload<ExtArgs>
+        fields: Prisma.ExamClassFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExamClassFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExamClassFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          findFirst: {
+            args: Prisma.ExamClassFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExamClassFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          findMany: {
+            args: Prisma.ExamClassFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>[]
+          }
+          create: {
+            args: Prisma.ExamClassCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          createMany: {
+            args: Prisma.ExamClassCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExamClassCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>[]
+          }
+          delete: {
+            args: Prisma.ExamClassDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          update: {
+            args: Prisma.ExamClassUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExamClassDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExamClassUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExamClassUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>[]
+          }
+          upsert: {
+            args: Prisma.ExamClassUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamClassPayload>
+          }
+          aggregate: {
+            args: Prisma.ExamClassAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExamClass>
+          }
+          groupBy: {
+            args: Prisma.ExamClassGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExamClassGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExamClassCountArgs<ExtArgs>
+            result: $Utils.Optional<ExamClassCountAggregateOutputType> | number
+          }
+        }
+      }
       ExamRegistration: {
         payload: Prisma.$ExamRegistrationPayload<ExtArgs>
         fields: Prisma.ExamRegistrationFieldRefs
@@ -1450,6 +1630,8 @@ export namespace Prisma {
     room?: RoomOmit
     bench?: BenchOmit
     exam?: ExamOmit
+    examBenchOverride?: ExamBenchOverrideOmit
+    examClass?: ExamClassOmit
     examRegistration?: ExamRegistrationOmit
     allocation?: AllocationOmit
   }
@@ -1533,10 +1715,12 @@ export namespace Prisma {
 
   export type SchoolClassCountOutputType = {
     students: number
+    exam_classes: number
   }
 
   export type SchoolClassCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     students?: boolean | SchoolClassCountOutputTypeCountStudentsArgs
+    exam_classes?: boolean | SchoolClassCountOutputTypeCountExam_classesArgs
   }
 
   // Custom InputTypes
@@ -1555,6 +1739,13 @@ export namespace Prisma {
    */
   export type SchoolClassCountOutputTypeCountStudentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StudentWhereInput
+  }
+
+  /**
+   * SchoolClassCountOutputType without action
+   */
+  export type SchoolClassCountOutputTypeCountExam_classesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamClassWhereInput
   }
 
 
@@ -1635,10 +1826,12 @@ export namespace Prisma {
 
   export type BenchCountOutputType = {
     allocations: number
+    bench_overrides: number
   }
 
   export type BenchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     allocations?: boolean | BenchCountOutputTypeCountAllocationsArgs
+    bench_overrides?: boolean | BenchCountOutputTypeCountBench_overridesArgs
   }
 
   // Custom InputTypes
@@ -1659,6 +1852,13 @@ export namespace Prisma {
     where?: AllocationWhereInput
   }
 
+  /**
+   * BenchCountOutputType without action
+   */
+  export type BenchCountOutputTypeCountBench_overridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamBenchOverrideWhereInput
+  }
+
 
   /**
    * Count Type ExamCountOutputType
@@ -1667,11 +1867,15 @@ export namespace Prisma {
   export type ExamCountOutputType = {
     registrations: number
     allocations: number
+    bench_overrides: number
+    exam_classes: number
   }
 
   export type ExamCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrations?: boolean | ExamCountOutputTypeCountRegistrationsArgs
     allocations?: boolean | ExamCountOutputTypeCountAllocationsArgs
+    bench_overrides?: boolean | ExamCountOutputTypeCountBench_overridesArgs
+    exam_classes?: boolean | ExamCountOutputTypeCountExam_classesArgs
   }
 
   // Custom InputTypes
@@ -1697,6 +1901,20 @@ export namespace Prisma {
    */
   export type ExamCountOutputTypeCountAllocationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AllocationWhereInput
+  }
+
+  /**
+   * ExamCountOutputType without action
+   */
+  export type ExamCountOutputTypeCountBench_overridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamBenchOverrideWhereInput
+  }
+
+  /**
+   * ExamCountOutputType without action
+   */
+  export type ExamCountOutputTypeCountExam_classesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamClassWhereInput
   }
 
 
@@ -2999,6 +3217,7 @@ export namespace Prisma {
     class_name?: boolean
     section?: boolean
     students?: boolean | SchoolClass$studentsArgs<ExtArgs>
+    exam_classes?: boolean | SchoolClass$exam_classesArgs<ExtArgs>
     _count?: boolean | SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["schoolClass"]>
 
@@ -3023,6 +3242,7 @@ export namespace Prisma {
   export type SchoolClassOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "class_name" | "section", ExtArgs["result"]["schoolClass"]>
   export type SchoolClassInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     students?: boolean | SchoolClass$studentsArgs<ExtArgs>
+    exam_classes?: boolean | SchoolClass$exam_classesArgs<ExtArgs>
     _count?: boolean | SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SchoolClassIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3032,6 +3252,7 @@ export namespace Prisma {
     name: "SchoolClass"
     objects: {
       students: Prisma.$StudentPayload<ExtArgs>[]
+      exam_classes: Prisma.$ExamClassPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: bigint
@@ -3432,6 +3653,7 @@ export namespace Prisma {
   export interface Prisma__SchoolClassClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     students<T extends SchoolClass$studentsArgs<ExtArgs> = {}>(args?: Subset<T, SchoolClass$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    exam_classes<T extends SchoolClass$exam_classesArgs<ExtArgs> = {}>(args?: Subset<T, SchoolClass$exam_classesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3881,6 +4103,30 @@ export namespace Prisma {
   }
 
   /**
+   * SchoolClass.exam_classes
+   */
+  export type SchoolClass$exam_classesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    where?: ExamClassWhereInput
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    cursor?: ExamClassWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExamClassScalarFieldEnum | ExamClassScalarFieldEnum[]
+  }
+
+  /**
    * SchoolClass without action
    */
   export type SchoolClassDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3925,6 +4171,7 @@ export namespace Prisma {
     id: bigint | null
     name: string | null
     roll_number: string | null
+    identification_mode: string | null
     school_class_id: bigint | null
   }
 
@@ -3932,6 +4179,7 @@ export namespace Prisma {
     id: bigint | null
     name: string | null
     roll_number: string | null
+    identification_mode: string | null
     school_class_id: bigint | null
   }
 
@@ -3939,6 +4187,7 @@ export namespace Prisma {
     id: number
     name: number
     roll_number: number
+    identification_mode: number
     school_class_id: number
     _all: number
   }
@@ -3958,6 +4207,7 @@ export namespace Prisma {
     id?: true
     name?: true
     roll_number?: true
+    identification_mode?: true
     school_class_id?: true
   }
 
@@ -3965,6 +4215,7 @@ export namespace Prisma {
     id?: true
     name?: true
     roll_number?: true
+    identification_mode?: true
     school_class_id?: true
   }
 
@@ -3972,6 +4223,7 @@ export namespace Prisma {
     id?: true
     name?: true
     roll_number?: true
+    identification_mode?: true
     school_class_id?: true
     _all?: true
   }
@@ -4064,8 +4316,9 @@ export namespace Prisma {
 
   export type StudentGroupByOutputType = {
     id: bigint
-    name: string
+    name: string | null
     roll_number: string
+    identification_mode: string
     school_class_id: bigint
     _count: StudentCountAggregateOutputType | null
     _avg: StudentAvgAggregateOutputType | null
@@ -4092,6 +4345,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     roll_number?: boolean
+    identification_mode?: boolean
     school_class_id?: boolean
     school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
     registrations?: boolean | Student$registrationsArgs<ExtArgs>
@@ -4103,6 +4357,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     roll_number?: boolean
+    identification_mode?: boolean
     school_class_id?: boolean
     school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["student"]>
@@ -4111,6 +4366,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     roll_number?: boolean
+    identification_mode?: boolean
     school_class_id?: boolean
     school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["student"]>
@@ -4119,10 +4375,11 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     roll_number?: boolean
+    identification_mode?: boolean
     school_class_id?: boolean
   }
 
-  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "roll_number" | "school_class_id", ExtArgs["result"]["student"]>
+  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "roll_number" | "identification_mode" | "school_class_id", ExtArgs["result"]["student"]>
   export type StudentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
     registrations?: boolean | Student$registrationsArgs<ExtArgs>
@@ -4145,8 +4402,9 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: bigint
-      name: string
+      name: string | null
       roll_number: string
+      identification_mode: string
       school_class_id: bigint
     }, ExtArgs["result"]["student"]>
     composites: {}
@@ -4577,6 +4835,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Student", 'BigInt'>
     readonly name: FieldRef<"Student", 'String'>
     readonly roll_number: FieldRef<"Student", 'String'>
+    readonly identification_mode: FieldRef<"Student", 'String'>
     readonly school_class_id: FieldRef<"Student", 'BigInt'>
   }
     
@@ -6319,6 +6578,7 @@ export namespace Prisma {
     room_id?: boolean
     room?: boolean | RoomDefaultArgs<ExtArgs>
     allocations?: boolean | Bench$allocationsArgs<ExtArgs>
+    bench_overrides?: boolean | Bench$bench_overridesArgs<ExtArgs>
     _count?: boolean | BenchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["bench"]>
 
@@ -6349,6 +6609,7 @@ export namespace Prisma {
   export type BenchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     room?: boolean | RoomDefaultArgs<ExtArgs>
     allocations?: boolean | Bench$allocationsArgs<ExtArgs>
+    bench_overrides?: boolean | Bench$bench_overridesArgs<ExtArgs>
     _count?: boolean | BenchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BenchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6363,6 +6624,7 @@ export namespace Prisma {
     objects: {
       room: Prisma.$RoomPayload<ExtArgs>
       allocations: Prisma.$AllocationPayload<ExtArgs>[]
+      bench_overrides: Prisma.$ExamBenchOverridePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: bigint
@@ -6765,6 +7027,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     room<T extends RoomDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoomDefaultArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     allocations<T extends Bench$allocationsArgs<ExtArgs> = {}>(args?: Subset<T, Bench$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bench_overrides<T extends Bench$bench_overridesArgs<ExtArgs> = {}>(args?: Subset<T, Bench$bench_overridesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7223,6 +7486,30 @@ export namespace Prisma {
   }
 
   /**
+   * Bench.bench_overrides
+   */
+  export type Bench$bench_overridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    where?: ExamBenchOverrideWhereInput
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExamBenchOverrideScalarFieldEnum | ExamBenchOverrideScalarFieldEnum[]
+  }
+
+  /**
    * Bench without action
    */
   export type BenchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7267,6 +7554,7 @@ export namespace Prisma {
     exam_date: Date | null
     start_time: Date | null
     end_time: Date | null
+    session: string | null
   }
 
   export type ExamMaxAggregateOutputType = {
@@ -7275,6 +7563,7 @@ export namespace Prisma {
     exam_date: Date | null
     start_time: Date | null
     end_time: Date | null
+    session: string | null
   }
 
   export type ExamCountAggregateOutputType = {
@@ -7283,6 +7572,7 @@ export namespace Prisma {
     exam_date: number
     start_time: number
     end_time: number
+    session: number
     _all: number
   }
 
@@ -7301,6 +7591,7 @@ export namespace Prisma {
     exam_date?: true
     start_time?: true
     end_time?: true
+    session?: true
   }
 
   export type ExamMaxAggregateInputType = {
@@ -7309,6 +7600,7 @@ export namespace Prisma {
     exam_date?: true
     start_time?: true
     end_time?: true
+    session?: true
   }
 
   export type ExamCountAggregateInputType = {
@@ -7317,6 +7609,7 @@ export namespace Prisma {
     exam_date?: true
     start_time?: true
     end_time?: true
+    session?: true
     _all?: true
   }
 
@@ -7412,6 +7705,7 @@ export namespace Prisma {
     exam_date: Date
     start_time: Date
     end_time: Date
+    session: string | null
     _count: ExamCountAggregateOutputType | null
     _avg: ExamAvgAggregateOutputType | null
     _sum: ExamSumAggregateOutputType | null
@@ -7439,8 +7733,11 @@ export namespace Prisma {
     exam_date?: boolean
     start_time?: boolean
     end_time?: boolean
+    session?: boolean
     registrations?: boolean | Exam$registrationsArgs<ExtArgs>
     allocations?: boolean | Exam$allocationsArgs<ExtArgs>
+    bench_overrides?: boolean | Exam$bench_overridesArgs<ExtArgs>
+    exam_classes?: boolean | Exam$exam_classesArgs<ExtArgs>
     _count?: boolean | ExamCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["exam"]>
 
@@ -7450,6 +7747,7 @@ export namespace Prisma {
     exam_date?: boolean
     start_time?: boolean
     end_time?: boolean
+    session?: boolean
   }, ExtArgs["result"]["exam"]>
 
   export type ExamSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7458,6 +7756,7 @@ export namespace Prisma {
     exam_date?: boolean
     start_time?: boolean
     end_time?: boolean
+    session?: boolean
   }, ExtArgs["result"]["exam"]>
 
   export type ExamSelectScalar = {
@@ -7466,12 +7765,15 @@ export namespace Prisma {
     exam_date?: boolean
     start_time?: boolean
     end_time?: boolean
+    session?: boolean
   }
 
-  export type ExamOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "subject" | "exam_date" | "start_time" | "end_time", ExtArgs["result"]["exam"]>
+  export type ExamOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "subject" | "exam_date" | "start_time" | "end_time" | "session", ExtArgs["result"]["exam"]>
   export type ExamInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrations?: boolean | Exam$registrationsArgs<ExtArgs>
     allocations?: boolean | Exam$allocationsArgs<ExtArgs>
+    bench_overrides?: boolean | Exam$bench_overridesArgs<ExtArgs>
+    exam_classes?: boolean | Exam$exam_classesArgs<ExtArgs>
     _count?: boolean | ExamCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ExamIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7482,6 +7784,8 @@ export namespace Prisma {
     objects: {
       registrations: Prisma.$ExamRegistrationPayload<ExtArgs>[]
       allocations: Prisma.$AllocationPayload<ExtArgs>[]
+      bench_overrides: Prisma.$ExamBenchOverridePayload<ExtArgs>[]
+      exam_classes: Prisma.$ExamClassPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: bigint
@@ -7489,6 +7793,7 @@ export namespace Prisma {
       exam_date: Date
       start_time: Date
       end_time: Date
+      session: string | null
     }, ExtArgs["result"]["exam"]>
     composites: {}
   }
@@ -7885,6 +8190,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     registrations<T extends Exam$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, Exam$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     allocations<T extends Exam$allocationsArgs<ExtArgs> = {}>(args?: Subset<T, Exam$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bench_overrides<T extends Exam$bench_overridesArgs<ExtArgs> = {}>(args?: Subset<T, Exam$bench_overridesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    exam_classes<T extends Exam$exam_classesArgs<ExtArgs> = {}>(args?: Subset<T, Exam$exam_classesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7919,6 +8226,7 @@ export namespace Prisma {
     readonly exam_date: FieldRef<"Exam", 'DateTime'>
     readonly start_time: FieldRef<"Exam", 'DateTime'>
     readonly end_time: FieldRef<"Exam", 'DateTime'>
+    readonly session: FieldRef<"Exam", 'String'>
   }
     
 
@@ -8360,6 +8668,54 @@ export namespace Prisma {
   }
 
   /**
+   * Exam.bench_overrides
+   */
+  export type Exam$bench_overridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    where?: ExamBenchOverrideWhereInput
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExamBenchOverrideScalarFieldEnum | ExamBenchOverrideScalarFieldEnum[]
+  }
+
+  /**
+   * Exam.exam_classes
+   */
+  export type Exam$exam_classesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    where?: ExamClassWhereInput
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    cursor?: ExamClassWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExamClassScalarFieldEnum | ExamClassScalarFieldEnum[]
+  }
+
+  /**
    * Exam without action
    */
   export type ExamDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8375,6 +8731,2223 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ExamInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ExamBenchOverride
+   */
+
+  export type AggregateExamBenchOverride = {
+    _count: ExamBenchOverrideCountAggregateOutputType | null
+    _avg: ExamBenchOverrideAvgAggregateOutputType | null
+    _sum: ExamBenchOverrideSumAggregateOutputType | null
+    _min: ExamBenchOverrideMinAggregateOutputType | null
+    _max: ExamBenchOverrideMaxAggregateOutputType | null
+  }
+
+  export type ExamBenchOverrideAvgAggregateOutputType = {
+    id: number | null
+    exam_id: number | null
+    bench_id: number | null
+    override_capacity: number | null
+  }
+
+  export type ExamBenchOverrideSumAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    bench_id: bigint | null
+    override_capacity: number | null
+  }
+
+  export type ExamBenchOverrideMinAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    bench_id: bigint | null
+    override_capacity: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ExamBenchOverrideMaxAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    bench_id: bigint | null
+    override_capacity: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ExamBenchOverrideCountAggregateOutputType = {
+    id: number
+    exam_id: number
+    bench_id: number
+    override_capacity: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type ExamBenchOverrideAvgAggregateInputType = {
+    id?: true
+    exam_id?: true
+    bench_id?: true
+    override_capacity?: true
+  }
+
+  export type ExamBenchOverrideSumAggregateInputType = {
+    id?: true
+    exam_id?: true
+    bench_id?: true
+    override_capacity?: true
+  }
+
+  export type ExamBenchOverrideMinAggregateInputType = {
+    id?: true
+    exam_id?: true
+    bench_id?: true
+    override_capacity?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ExamBenchOverrideMaxAggregateInputType = {
+    id?: true
+    exam_id?: true
+    bench_id?: true
+    override_capacity?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ExamBenchOverrideCountAggregateInputType = {
+    id?: true
+    exam_id?: true
+    bench_id?: true
+    override_capacity?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type ExamBenchOverrideAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamBenchOverride to aggregate.
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamBenchOverrides to fetch.
+     */
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamBenchOverrides from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamBenchOverrides.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExamBenchOverrides
+    **/
+    _count?: true | ExamBenchOverrideCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExamBenchOverrideAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExamBenchOverrideSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExamBenchOverrideMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExamBenchOverrideMaxAggregateInputType
+  }
+
+  export type GetExamBenchOverrideAggregateType<T extends ExamBenchOverrideAggregateArgs> = {
+        [P in keyof T & keyof AggregateExamBenchOverride]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExamBenchOverride[P]>
+      : GetScalarType<T[P], AggregateExamBenchOverride[P]>
+  }
+
+
+
+
+  export type ExamBenchOverrideGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamBenchOverrideWhereInput
+    orderBy?: ExamBenchOverrideOrderByWithAggregationInput | ExamBenchOverrideOrderByWithAggregationInput[]
+    by: ExamBenchOverrideScalarFieldEnum[] | ExamBenchOverrideScalarFieldEnum
+    having?: ExamBenchOverrideScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExamBenchOverrideCountAggregateInputType | true
+    _avg?: ExamBenchOverrideAvgAggregateInputType
+    _sum?: ExamBenchOverrideSumAggregateInputType
+    _min?: ExamBenchOverrideMinAggregateInputType
+    _max?: ExamBenchOverrideMaxAggregateInputType
+  }
+
+  export type ExamBenchOverrideGroupByOutputType = {
+    id: bigint
+    exam_id: bigint
+    bench_id: bigint
+    override_capacity: number
+    created_at: Date
+    updated_at: Date
+    _count: ExamBenchOverrideCountAggregateOutputType | null
+    _avg: ExamBenchOverrideAvgAggregateOutputType | null
+    _sum: ExamBenchOverrideSumAggregateOutputType | null
+    _min: ExamBenchOverrideMinAggregateOutputType | null
+    _max: ExamBenchOverrideMaxAggregateOutputType | null
+  }
+
+  type GetExamBenchOverrideGroupByPayload<T extends ExamBenchOverrideGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExamBenchOverrideGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExamBenchOverrideGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExamBenchOverrideGroupByOutputType[P]>
+            : GetScalarType<T[P], ExamBenchOverrideGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExamBenchOverrideSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    bench_id?: boolean
+    override_capacity?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examBenchOverride"]>
+
+  export type ExamBenchOverrideSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    bench_id?: boolean
+    override_capacity?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examBenchOverride"]>
+
+  export type ExamBenchOverrideSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    bench_id?: boolean
+    override_capacity?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examBenchOverride"]>
+
+  export type ExamBenchOverrideSelectScalar = {
+    id?: boolean
+    exam_id?: boolean
+    bench_id?: boolean
+    override_capacity?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type ExamBenchOverrideOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exam_id" | "bench_id" | "override_capacity" | "created_at" | "updated_at", ExtArgs["result"]["examBenchOverride"]>
+  export type ExamBenchOverrideInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }
+  export type ExamBenchOverrideIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }
+  export type ExamBenchOverrideIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    bench?: boolean | BenchDefaultArgs<ExtArgs>
+  }
+
+  export type $ExamBenchOverridePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExamBenchOverride"
+    objects: {
+      exam: Prisma.$ExamPayload<ExtArgs>
+      bench: Prisma.$BenchPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      exam_id: bigint
+      bench_id: bigint
+      override_capacity: number
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["examBenchOverride"]>
+    composites: {}
+  }
+
+  type ExamBenchOverrideGetPayload<S extends boolean | null | undefined | ExamBenchOverrideDefaultArgs> = $Result.GetResult<Prisma.$ExamBenchOverridePayload, S>
+
+  type ExamBenchOverrideCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExamBenchOverrideFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExamBenchOverrideCountAggregateInputType | true
+    }
+
+  export interface ExamBenchOverrideDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExamBenchOverride'], meta: { name: 'ExamBenchOverride' } }
+    /**
+     * Find zero or one ExamBenchOverride that matches the filter.
+     * @param {ExamBenchOverrideFindUniqueArgs} args - Arguments to find a ExamBenchOverride
+     * @example
+     * // Get one ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExamBenchOverrideFindUniqueArgs>(args: SelectSubset<T, ExamBenchOverrideFindUniqueArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExamBenchOverride that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExamBenchOverrideFindUniqueOrThrowArgs} args - Arguments to find a ExamBenchOverride
+     * @example
+     * // Get one ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExamBenchOverrideFindUniqueOrThrowArgs>(args: SelectSubset<T, ExamBenchOverrideFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamBenchOverride that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideFindFirstArgs} args - Arguments to find a ExamBenchOverride
+     * @example
+     * // Get one ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExamBenchOverrideFindFirstArgs>(args?: SelectSubset<T, ExamBenchOverrideFindFirstArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamBenchOverride that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideFindFirstOrThrowArgs} args - Arguments to find a ExamBenchOverride
+     * @example
+     * // Get one ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExamBenchOverrideFindFirstOrThrowArgs>(args?: SelectSubset<T, ExamBenchOverrideFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExamBenchOverrides that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExamBenchOverrides
+     * const examBenchOverrides = await prisma.examBenchOverride.findMany()
+     * 
+     * // Get first 10 ExamBenchOverrides
+     * const examBenchOverrides = await prisma.examBenchOverride.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const examBenchOverrideWithIdOnly = await prisma.examBenchOverride.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExamBenchOverrideFindManyArgs>(args?: SelectSubset<T, ExamBenchOverrideFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExamBenchOverride.
+     * @param {ExamBenchOverrideCreateArgs} args - Arguments to create a ExamBenchOverride.
+     * @example
+     * // Create one ExamBenchOverride
+     * const ExamBenchOverride = await prisma.examBenchOverride.create({
+     *   data: {
+     *     // ... data to create a ExamBenchOverride
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExamBenchOverrideCreateArgs>(args: SelectSubset<T, ExamBenchOverrideCreateArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExamBenchOverrides.
+     * @param {ExamBenchOverrideCreateManyArgs} args - Arguments to create many ExamBenchOverrides.
+     * @example
+     * // Create many ExamBenchOverrides
+     * const examBenchOverride = await prisma.examBenchOverride.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExamBenchOverrideCreateManyArgs>(args?: SelectSubset<T, ExamBenchOverrideCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExamBenchOverrides and returns the data saved in the database.
+     * @param {ExamBenchOverrideCreateManyAndReturnArgs} args - Arguments to create many ExamBenchOverrides.
+     * @example
+     * // Create many ExamBenchOverrides
+     * const examBenchOverride = await prisma.examBenchOverride.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExamBenchOverrides and only return the `id`
+     * const examBenchOverrideWithIdOnly = await prisma.examBenchOverride.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExamBenchOverrideCreateManyAndReturnArgs>(args?: SelectSubset<T, ExamBenchOverrideCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExamBenchOverride.
+     * @param {ExamBenchOverrideDeleteArgs} args - Arguments to delete one ExamBenchOverride.
+     * @example
+     * // Delete one ExamBenchOverride
+     * const ExamBenchOverride = await prisma.examBenchOverride.delete({
+     *   where: {
+     *     // ... filter to delete one ExamBenchOverride
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExamBenchOverrideDeleteArgs>(args: SelectSubset<T, ExamBenchOverrideDeleteArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExamBenchOverride.
+     * @param {ExamBenchOverrideUpdateArgs} args - Arguments to update one ExamBenchOverride.
+     * @example
+     * // Update one ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExamBenchOverrideUpdateArgs>(args: SelectSubset<T, ExamBenchOverrideUpdateArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExamBenchOverrides.
+     * @param {ExamBenchOverrideDeleteManyArgs} args - Arguments to filter ExamBenchOverrides to delete.
+     * @example
+     * // Delete a few ExamBenchOverrides
+     * const { count } = await prisma.examBenchOverride.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExamBenchOverrideDeleteManyArgs>(args?: SelectSubset<T, ExamBenchOverrideDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamBenchOverrides.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExamBenchOverrides
+     * const examBenchOverride = await prisma.examBenchOverride.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExamBenchOverrideUpdateManyArgs>(args: SelectSubset<T, ExamBenchOverrideUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamBenchOverrides and returns the data updated in the database.
+     * @param {ExamBenchOverrideUpdateManyAndReturnArgs} args - Arguments to update many ExamBenchOverrides.
+     * @example
+     * // Update many ExamBenchOverrides
+     * const examBenchOverride = await prisma.examBenchOverride.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExamBenchOverrides and only return the `id`
+     * const examBenchOverrideWithIdOnly = await prisma.examBenchOverride.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExamBenchOverrideUpdateManyAndReturnArgs>(args: SelectSubset<T, ExamBenchOverrideUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExamBenchOverride.
+     * @param {ExamBenchOverrideUpsertArgs} args - Arguments to update or create a ExamBenchOverride.
+     * @example
+     * // Update or create a ExamBenchOverride
+     * const examBenchOverride = await prisma.examBenchOverride.upsert({
+     *   create: {
+     *     // ... data to create a ExamBenchOverride
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExamBenchOverride we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExamBenchOverrideUpsertArgs>(args: SelectSubset<T, ExamBenchOverrideUpsertArgs<ExtArgs>>): Prisma__ExamBenchOverrideClient<$Result.GetResult<Prisma.$ExamBenchOverridePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExamBenchOverrides.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideCountArgs} args - Arguments to filter ExamBenchOverrides to count.
+     * @example
+     * // Count the number of ExamBenchOverrides
+     * const count = await prisma.examBenchOverride.count({
+     *   where: {
+     *     // ... the filter for the ExamBenchOverrides we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExamBenchOverrideCountArgs>(
+      args?: Subset<T, ExamBenchOverrideCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExamBenchOverrideCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExamBenchOverride.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExamBenchOverrideAggregateArgs>(args: Subset<T, ExamBenchOverrideAggregateArgs>): Prisma.PrismaPromise<GetExamBenchOverrideAggregateType<T>>
+
+    /**
+     * Group by ExamBenchOverride.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamBenchOverrideGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExamBenchOverrideGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExamBenchOverrideGroupByArgs['orderBy'] }
+        : { orderBy?: ExamBenchOverrideGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExamBenchOverrideGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExamBenchOverrideGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExamBenchOverride model
+   */
+  readonly fields: ExamBenchOverrideFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExamBenchOverride.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExamBenchOverrideClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    exam<T extends ExamDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExamDefaultArgs<ExtArgs>>): Prisma__ExamClient<$Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    bench<T extends BenchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BenchDefaultArgs<ExtArgs>>): Prisma__BenchClient<$Result.GetResult<Prisma.$BenchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExamBenchOverride model
+   */
+  interface ExamBenchOverrideFieldRefs {
+    readonly id: FieldRef<"ExamBenchOverride", 'BigInt'>
+    readonly exam_id: FieldRef<"ExamBenchOverride", 'BigInt'>
+    readonly bench_id: FieldRef<"ExamBenchOverride", 'BigInt'>
+    readonly override_capacity: FieldRef<"ExamBenchOverride", 'Int'>
+    readonly created_at: FieldRef<"ExamBenchOverride", 'DateTime'>
+    readonly updated_at: FieldRef<"ExamBenchOverride", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExamBenchOverride findUnique
+   */
+  export type ExamBenchOverrideFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamBenchOverride to fetch.
+     */
+    where: ExamBenchOverrideWhereUniqueInput
+  }
+
+  /**
+   * ExamBenchOverride findUniqueOrThrow
+   */
+  export type ExamBenchOverrideFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamBenchOverride to fetch.
+     */
+    where: ExamBenchOverrideWhereUniqueInput
+  }
+
+  /**
+   * ExamBenchOverride findFirst
+   */
+  export type ExamBenchOverrideFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamBenchOverride to fetch.
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamBenchOverrides to fetch.
+     */
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamBenchOverrides.
+     */
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamBenchOverrides from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamBenchOverrides.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamBenchOverrides.
+     */
+    distinct?: ExamBenchOverrideScalarFieldEnum | ExamBenchOverrideScalarFieldEnum[]
+  }
+
+  /**
+   * ExamBenchOverride findFirstOrThrow
+   */
+  export type ExamBenchOverrideFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamBenchOverride to fetch.
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamBenchOverrides to fetch.
+     */
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamBenchOverrides.
+     */
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamBenchOverrides from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamBenchOverrides.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamBenchOverrides.
+     */
+    distinct?: ExamBenchOverrideScalarFieldEnum | ExamBenchOverrideScalarFieldEnum[]
+  }
+
+  /**
+   * ExamBenchOverride findMany
+   */
+  export type ExamBenchOverrideFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamBenchOverrides to fetch.
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamBenchOverrides to fetch.
+     */
+    orderBy?: ExamBenchOverrideOrderByWithRelationInput | ExamBenchOverrideOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExamBenchOverrides.
+     */
+    cursor?: ExamBenchOverrideWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamBenchOverrides from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamBenchOverrides.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamBenchOverrides.
+     */
+    distinct?: ExamBenchOverrideScalarFieldEnum | ExamBenchOverrideScalarFieldEnum[]
+  }
+
+  /**
+   * ExamBenchOverride create
+   */
+  export type ExamBenchOverrideCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExamBenchOverride.
+     */
+    data: XOR<ExamBenchOverrideCreateInput, ExamBenchOverrideUncheckedCreateInput>
+  }
+
+  /**
+   * ExamBenchOverride createMany
+   */
+  export type ExamBenchOverrideCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExamBenchOverrides.
+     */
+    data: ExamBenchOverrideCreateManyInput | ExamBenchOverrideCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExamBenchOverride createManyAndReturn
+   */
+  export type ExamBenchOverrideCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExamBenchOverrides.
+     */
+    data: ExamBenchOverrideCreateManyInput | ExamBenchOverrideCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExamBenchOverride update
+   */
+  export type ExamBenchOverrideUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExamBenchOverride.
+     */
+    data: XOR<ExamBenchOverrideUpdateInput, ExamBenchOverrideUncheckedUpdateInput>
+    /**
+     * Choose, which ExamBenchOverride to update.
+     */
+    where: ExamBenchOverrideWhereUniqueInput
+  }
+
+  /**
+   * ExamBenchOverride updateMany
+   */
+  export type ExamBenchOverrideUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExamBenchOverrides.
+     */
+    data: XOR<ExamBenchOverrideUpdateManyMutationInput, ExamBenchOverrideUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamBenchOverrides to update
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * Limit how many ExamBenchOverrides to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamBenchOverride updateManyAndReturn
+   */
+  export type ExamBenchOverrideUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * The data used to update ExamBenchOverrides.
+     */
+    data: XOR<ExamBenchOverrideUpdateManyMutationInput, ExamBenchOverrideUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamBenchOverrides to update
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * Limit how many ExamBenchOverrides to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExamBenchOverride upsert
+   */
+  export type ExamBenchOverrideUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExamBenchOverride to update in case it exists.
+     */
+    where: ExamBenchOverrideWhereUniqueInput
+    /**
+     * In case the ExamBenchOverride found by the `where` argument doesn't exist, create a new ExamBenchOverride with this data.
+     */
+    create: XOR<ExamBenchOverrideCreateInput, ExamBenchOverrideUncheckedCreateInput>
+    /**
+     * In case the ExamBenchOverride was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExamBenchOverrideUpdateInput, ExamBenchOverrideUncheckedUpdateInput>
+  }
+
+  /**
+   * ExamBenchOverride delete
+   */
+  export type ExamBenchOverrideDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+    /**
+     * Filter which ExamBenchOverride to delete.
+     */
+    where: ExamBenchOverrideWhereUniqueInput
+  }
+
+  /**
+   * ExamBenchOverride deleteMany
+   */
+  export type ExamBenchOverrideDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamBenchOverrides to delete
+     */
+    where?: ExamBenchOverrideWhereInput
+    /**
+     * Limit how many ExamBenchOverrides to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamBenchOverride without action
+   */
+  export type ExamBenchOverrideDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamBenchOverride
+     */
+    select?: ExamBenchOverrideSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamBenchOverride
+     */
+    omit?: ExamBenchOverrideOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamBenchOverrideInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ExamClass
+   */
+
+  export type AggregateExamClass = {
+    _count: ExamClassCountAggregateOutputType | null
+    _avg: ExamClassAvgAggregateOutputType | null
+    _sum: ExamClassSumAggregateOutputType | null
+    _min: ExamClassMinAggregateOutputType | null
+    _max: ExamClassMaxAggregateOutputType | null
+  }
+
+  export type ExamClassAvgAggregateOutputType = {
+    id: number | null
+    exam_id: number | null
+    school_class_id: number | null
+  }
+
+  export type ExamClassSumAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    school_class_id: bigint | null
+  }
+
+  export type ExamClassMinAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    school_class_id: bigint | null
+  }
+
+  export type ExamClassMaxAggregateOutputType = {
+    id: bigint | null
+    exam_id: bigint | null
+    school_class_id: bigint | null
+  }
+
+  export type ExamClassCountAggregateOutputType = {
+    id: number
+    exam_id: number
+    school_class_id: number
+    _all: number
+  }
+
+
+  export type ExamClassAvgAggregateInputType = {
+    id?: true
+    exam_id?: true
+    school_class_id?: true
+  }
+
+  export type ExamClassSumAggregateInputType = {
+    id?: true
+    exam_id?: true
+    school_class_id?: true
+  }
+
+  export type ExamClassMinAggregateInputType = {
+    id?: true
+    exam_id?: true
+    school_class_id?: true
+  }
+
+  export type ExamClassMaxAggregateInputType = {
+    id?: true
+    exam_id?: true
+    school_class_id?: true
+  }
+
+  export type ExamClassCountAggregateInputType = {
+    id?: true
+    exam_id?: true
+    school_class_id?: true
+    _all?: true
+  }
+
+  export type ExamClassAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamClass to aggregate.
+     */
+    where?: ExamClassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamClasses to fetch.
+     */
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExamClassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamClasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamClasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExamClasses
+    **/
+    _count?: true | ExamClassCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExamClassAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExamClassSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExamClassMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExamClassMaxAggregateInputType
+  }
+
+  export type GetExamClassAggregateType<T extends ExamClassAggregateArgs> = {
+        [P in keyof T & keyof AggregateExamClass]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExamClass[P]>
+      : GetScalarType<T[P], AggregateExamClass[P]>
+  }
+
+
+
+
+  export type ExamClassGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamClassWhereInput
+    orderBy?: ExamClassOrderByWithAggregationInput | ExamClassOrderByWithAggregationInput[]
+    by: ExamClassScalarFieldEnum[] | ExamClassScalarFieldEnum
+    having?: ExamClassScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExamClassCountAggregateInputType | true
+    _avg?: ExamClassAvgAggregateInputType
+    _sum?: ExamClassSumAggregateInputType
+    _min?: ExamClassMinAggregateInputType
+    _max?: ExamClassMaxAggregateInputType
+  }
+
+  export type ExamClassGroupByOutputType = {
+    id: bigint
+    exam_id: bigint
+    school_class_id: bigint
+    _count: ExamClassCountAggregateOutputType | null
+    _avg: ExamClassAvgAggregateOutputType | null
+    _sum: ExamClassSumAggregateOutputType | null
+    _min: ExamClassMinAggregateOutputType | null
+    _max: ExamClassMaxAggregateOutputType | null
+  }
+
+  type GetExamClassGroupByPayload<T extends ExamClassGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExamClassGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExamClassGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExamClassGroupByOutputType[P]>
+            : GetScalarType<T[P], ExamClassGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExamClassSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    school_class_id?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examClass"]>
+
+  export type ExamClassSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    school_class_id?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examClass"]>
+
+  export type ExamClassSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    exam_id?: boolean
+    school_class_id?: boolean
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["examClass"]>
+
+  export type ExamClassSelectScalar = {
+    id?: boolean
+    exam_id?: boolean
+    school_class_id?: boolean
+  }
+
+  export type ExamClassOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exam_id" | "school_class_id", ExtArgs["result"]["examClass"]>
+  export type ExamClassInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }
+  export type ExamClassIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }
+  export type ExamClassIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exam?: boolean | ExamDefaultArgs<ExtArgs>
+    school_class?: boolean | SchoolClassDefaultArgs<ExtArgs>
+  }
+
+  export type $ExamClassPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExamClass"
+    objects: {
+      exam: Prisma.$ExamPayload<ExtArgs>
+      school_class: Prisma.$SchoolClassPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      exam_id: bigint
+      school_class_id: bigint
+    }, ExtArgs["result"]["examClass"]>
+    composites: {}
+  }
+
+  type ExamClassGetPayload<S extends boolean | null | undefined | ExamClassDefaultArgs> = $Result.GetResult<Prisma.$ExamClassPayload, S>
+
+  type ExamClassCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExamClassFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExamClassCountAggregateInputType | true
+    }
+
+  export interface ExamClassDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExamClass'], meta: { name: 'ExamClass' } }
+    /**
+     * Find zero or one ExamClass that matches the filter.
+     * @param {ExamClassFindUniqueArgs} args - Arguments to find a ExamClass
+     * @example
+     * // Get one ExamClass
+     * const examClass = await prisma.examClass.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExamClassFindUniqueArgs>(args: SelectSubset<T, ExamClassFindUniqueArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExamClass that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExamClassFindUniqueOrThrowArgs} args - Arguments to find a ExamClass
+     * @example
+     * // Get one ExamClass
+     * const examClass = await prisma.examClass.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExamClassFindUniqueOrThrowArgs>(args: SelectSubset<T, ExamClassFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamClass that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassFindFirstArgs} args - Arguments to find a ExamClass
+     * @example
+     * // Get one ExamClass
+     * const examClass = await prisma.examClass.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExamClassFindFirstArgs>(args?: SelectSubset<T, ExamClassFindFirstArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamClass that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassFindFirstOrThrowArgs} args - Arguments to find a ExamClass
+     * @example
+     * // Get one ExamClass
+     * const examClass = await prisma.examClass.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExamClassFindFirstOrThrowArgs>(args?: SelectSubset<T, ExamClassFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExamClasses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExamClasses
+     * const examClasses = await prisma.examClass.findMany()
+     * 
+     * // Get first 10 ExamClasses
+     * const examClasses = await prisma.examClass.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const examClassWithIdOnly = await prisma.examClass.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExamClassFindManyArgs>(args?: SelectSubset<T, ExamClassFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExamClass.
+     * @param {ExamClassCreateArgs} args - Arguments to create a ExamClass.
+     * @example
+     * // Create one ExamClass
+     * const ExamClass = await prisma.examClass.create({
+     *   data: {
+     *     // ... data to create a ExamClass
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExamClassCreateArgs>(args: SelectSubset<T, ExamClassCreateArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExamClasses.
+     * @param {ExamClassCreateManyArgs} args - Arguments to create many ExamClasses.
+     * @example
+     * // Create many ExamClasses
+     * const examClass = await prisma.examClass.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExamClassCreateManyArgs>(args?: SelectSubset<T, ExamClassCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExamClasses and returns the data saved in the database.
+     * @param {ExamClassCreateManyAndReturnArgs} args - Arguments to create many ExamClasses.
+     * @example
+     * // Create many ExamClasses
+     * const examClass = await prisma.examClass.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExamClasses and only return the `id`
+     * const examClassWithIdOnly = await prisma.examClass.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExamClassCreateManyAndReturnArgs>(args?: SelectSubset<T, ExamClassCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExamClass.
+     * @param {ExamClassDeleteArgs} args - Arguments to delete one ExamClass.
+     * @example
+     * // Delete one ExamClass
+     * const ExamClass = await prisma.examClass.delete({
+     *   where: {
+     *     // ... filter to delete one ExamClass
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExamClassDeleteArgs>(args: SelectSubset<T, ExamClassDeleteArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExamClass.
+     * @param {ExamClassUpdateArgs} args - Arguments to update one ExamClass.
+     * @example
+     * // Update one ExamClass
+     * const examClass = await prisma.examClass.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExamClassUpdateArgs>(args: SelectSubset<T, ExamClassUpdateArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExamClasses.
+     * @param {ExamClassDeleteManyArgs} args - Arguments to filter ExamClasses to delete.
+     * @example
+     * // Delete a few ExamClasses
+     * const { count } = await prisma.examClass.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExamClassDeleteManyArgs>(args?: SelectSubset<T, ExamClassDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamClasses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExamClasses
+     * const examClass = await prisma.examClass.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExamClassUpdateManyArgs>(args: SelectSubset<T, ExamClassUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamClasses and returns the data updated in the database.
+     * @param {ExamClassUpdateManyAndReturnArgs} args - Arguments to update many ExamClasses.
+     * @example
+     * // Update many ExamClasses
+     * const examClass = await prisma.examClass.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExamClasses and only return the `id`
+     * const examClassWithIdOnly = await prisma.examClass.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExamClassUpdateManyAndReturnArgs>(args: SelectSubset<T, ExamClassUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExamClass.
+     * @param {ExamClassUpsertArgs} args - Arguments to update or create a ExamClass.
+     * @example
+     * // Update or create a ExamClass
+     * const examClass = await prisma.examClass.upsert({
+     *   create: {
+     *     // ... data to create a ExamClass
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExamClass we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExamClassUpsertArgs>(args: SelectSubset<T, ExamClassUpsertArgs<ExtArgs>>): Prisma__ExamClassClient<$Result.GetResult<Prisma.$ExamClassPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExamClasses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassCountArgs} args - Arguments to filter ExamClasses to count.
+     * @example
+     * // Count the number of ExamClasses
+     * const count = await prisma.examClass.count({
+     *   where: {
+     *     // ... the filter for the ExamClasses we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExamClassCountArgs>(
+      args?: Subset<T, ExamClassCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExamClassCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExamClass.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExamClassAggregateArgs>(args: Subset<T, ExamClassAggregateArgs>): Prisma.PrismaPromise<GetExamClassAggregateType<T>>
+
+    /**
+     * Group by ExamClass.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamClassGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExamClassGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExamClassGroupByArgs['orderBy'] }
+        : { orderBy?: ExamClassGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExamClassGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExamClassGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExamClass model
+   */
+  readonly fields: ExamClassFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExamClass.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExamClassClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    exam<T extends ExamDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExamDefaultArgs<ExtArgs>>): Prisma__ExamClient<$Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    school_class<T extends SchoolClassDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SchoolClassDefaultArgs<ExtArgs>>): Prisma__SchoolClassClient<$Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExamClass model
+   */
+  interface ExamClassFieldRefs {
+    readonly id: FieldRef<"ExamClass", 'BigInt'>
+    readonly exam_id: FieldRef<"ExamClass", 'BigInt'>
+    readonly school_class_id: FieldRef<"ExamClass", 'BigInt'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExamClass findUnique
+   */
+  export type ExamClassFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamClass to fetch.
+     */
+    where: ExamClassWhereUniqueInput
+  }
+
+  /**
+   * ExamClass findUniqueOrThrow
+   */
+  export type ExamClassFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamClass to fetch.
+     */
+    where: ExamClassWhereUniqueInput
+  }
+
+  /**
+   * ExamClass findFirst
+   */
+  export type ExamClassFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamClass to fetch.
+     */
+    where?: ExamClassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamClasses to fetch.
+     */
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamClasses.
+     */
+    cursor?: ExamClassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamClasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamClasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamClasses.
+     */
+    distinct?: ExamClassScalarFieldEnum | ExamClassScalarFieldEnum[]
+  }
+
+  /**
+   * ExamClass findFirstOrThrow
+   */
+  export type ExamClassFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamClass to fetch.
+     */
+    where?: ExamClassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamClasses to fetch.
+     */
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamClasses.
+     */
+    cursor?: ExamClassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamClasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamClasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamClasses.
+     */
+    distinct?: ExamClassScalarFieldEnum | ExamClassScalarFieldEnum[]
+  }
+
+  /**
+   * ExamClass findMany
+   */
+  export type ExamClassFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter, which ExamClasses to fetch.
+     */
+    where?: ExamClassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamClasses to fetch.
+     */
+    orderBy?: ExamClassOrderByWithRelationInput | ExamClassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExamClasses.
+     */
+    cursor?: ExamClassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamClasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamClasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamClasses.
+     */
+    distinct?: ExamClassScalarFieldEnum | ExamClassScalarFieldEnum[]
+  }
+
+  /**
+   * ExamClass create
+   */
+  export type ExamClassCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExamClass.
+     */
+    data: XOR<ExamClassCreateInput, ExamClassUncheckedCreateInput>
+  }
+
+  /**
+   * ExamClass createMany
+   */
+  export type ExamClassCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExamClasses.
+     */
+    data: ExamClassCreateManyInput | ExamClassCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExamClass createManyAndReturn
+   */
+  export type ExamClassCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExamClasses.
+     */
+    data: ExamClassCreateManyInput | ExamClassCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExamClass update
+   */
+  export type ExamClassUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExamClass.
+     */
+    data: XOR<ExamClassUpdateInput, ExamClassUncheckedUpdateInput>
+    /**
+     * Choose, which ExamClass to update.
+     */
+    where: ExamClassWhereUniqueInput
+  }
+
+  /**
+   * ExamClass updateMany
+   */
+  export type ExamClassUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExamClasses.
+     */
+    data: XOR<ExamClassUpdateManyMutationInput, ExamClassUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamClasses to update
+     */
+    where?: ExamClassWhereInput
+    /**
+     * Limit how many ExamClasses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamClass updateManyAndReturn
+   */
+  export type ExamClassUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * The data used to update ExamClasses.
+     */
+    data: XOR<ExamClassUpdateManyMutationInput, ExamClassUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamClasses to update
+     */
+    where?: ExamClassWhereInput
+    /**
+     * Limit how many ExamClasses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExamClass upsert
+   */
+  export type ExamClassUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExamClass to update in case it exists.
+     */
+    where: ExamClassWhereUniqueInput
+    /**
+     * In case the ExamClass found by the `where` argument doesn't exist, create a new ExamClass with this data.
+     */
+    create: XOR<ExamClassCreateInput, ExamClassUncheckedCreateInput>
+    /**
+     * In case the ExamClass was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExamClassUpdateInput, ExamClassUncheckedUpdateInput>
+  }
+
+  /**
+   * ExamClass delete
+   */
+  export type ExamClassDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
+    /**
+     * Filter which ExamClass to delete.
+     */
+    where: ExamClassWhereUniqueInput
+  }
+
+  /**
+   * ExamClass deleteMany
+   */
+  export type ExamClassDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamClasses to delete
+     */
+    where?: ExamClassWhereInput
+    /**
+     * Limit how many ExamClasses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamClass without action
+   */
+  export type ExamClassDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamClass
+     */
+    select?: ExamClassSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamClass
+     */
+    omit?: ExamClassOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamClassInclude<ExtArgs> | null
   }
 
 
@@ -10638,6 +13211,7 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     roll_number: 'roll_number',
+    identification_mode: 'identification_mode',
     school_class_id: 'school_class_id'
   };
 
@@ -10667,10 +13241,32 @@ export namespace Prisma {
     subject: 'subject',
     exam_date: 'exam_date',
     start_time: 'start_time',
-    end_time: 'end_time'
+    end_time: 'end_time',
+    session: 'session'
   };
 
   export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
+
+
+  export const ExamBenchOverrideScalarFieldEnum: {
+    id: 'id',
+    exam_id: 'exam_id',
+    bench_id: 'bench_id',
+    override_capacity: 'override_capacity',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type ExamBenchOverrideScalarFieldEnum = (typeof ExamBenchOverrideScalarFieldEnum)[keyof typeof ExamBenchOverrideScalarFieldEnum]
+
+
+  export const ExamClassScalarFieldEnum: {
+    id: 'id',
+    exam_id: 'exam_id',
+    school_class_id: 'school_class_id'
+  };
+
+  export type ExamClassScalarFieldEnum = (typeof ExamClassScalarFieldEnum)[keyof typeof ExamClassScalarFieldEnum]
 
 
   export const ExamRegistrationScalarFieldEnum: {
@@ -10894,6 +13490,7 @@ export namespace Prisma {
     class_name?: StringFilter<"SchoolClass"> | string
     section?: StringFilter<"SchoolClass"> | string
     students?: StudentListRelationFilter
+    exam_classes?: ExamClassListRelationFilter
   }
 
   export type SchoolClassOrderByWithRelationInput = {
@@ -10901,6 +13498,7 @@ export namespace Prisma {
     class_name?: SortOrder
     section?: SortOrder
     students?: StudentOrderByRelationAggregateInput
+    exam_classes?: ExamClassOrderByRelationAggregateInput
   }
 
   export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
@@ -10911,6 +13509,7 @@ export namespace Prisma {
     class_name?: StringFilter<"SchoolClass"> | string
     section?: StringFilter<"SchoolClass"> | string
     students?: StudentListRelationFilter
+    exam_classes?: ExamClassListRelationFilter
   }, "id">
 
   export type SchoolClassOrderByWithAggregationInput = {
@@ -10938,8 +13537,9 @@ export namespace Prisma {
     OR?: StudentWhereInput[]
     NOT?: StudentWhereInput | StudentWhereInput[]
     id?: BigIntFilter<"Student"> | bigint | number
-    name?: StringFilter<"Student"> | string
+    name?: StringNullableFilter<"Student"> | string | null
     roll_number?: StringFilter<"Student"> | string
+    identification_mode?: StringFilter<"Student"> | string
     school_class_id?: BigIntFilter<"Student"> | bigint | number
     school_class?: XOR<SchoolClassScalarRelationFilter, SchoolClassWhereInput>
     registrations?: ExamRegistrationListRelationFilter
@@ -10948,8 +13548,9 @@ export namespace Prisma {
 
   export type StudentOrderByWithRelationInput = {
     id?: SortOrder
-    name?: SortOrder
+    name?: SortOrderInput | SortOrder
     roll_number?: SortOrder
+    identification_mode?: SortOrder
     school_class_id?: SortOrder
     school_class?: SchoolClassOrderByWithRelationInput
     registrations?: ExamRegistrationOrderByRelationAggregateInput
@@ -10962,8 +13563,9 @@ export namespace Prisma {
     AND?: StudentWhereInput | StudentWhereInput[]
     OR?: StudentWhereInput[]
     NOT?: StudentWhereInput | StudentWhereInput[]
-    name?: StringFilter<"Student"> | string
+    name?: StringNullableFilter<"Student"> | string | null
     roll_number?: StringFilter<"Student"> | string
+    identification_mode?: StringFilter<"Student"> | string
     school_class_id?: BigIntFilter<"Student"> | bigint | number
     school_class?: XOR<SchoolClassScalarRelationFilter, SchoolClassWhereInput>
     registrations?: ExamRegistrationListRelationFilter
@@ -10972,8 +13574,9 @@ export namespace Prisma {
 
   export type StudentOrderByWithAggregationInput = {
     id?: SortOrder
-    name?: SortOrder
+    name?: SortOrderInput | SortOrder
     roll_number?: SortOrder
+    identification_mode?: SortOrder
     school_class_id?: SortOrder
     _count?: StudentCountOrderByAggregateInput
     _avg?: StudentAvgOrderByAggregateInput
@@ -10987,8 +13590,9 @@ export namespace Prisma {
     OR?: StudentScalarWhereWithAggregatesInput[]
     NOT?: StudentScalarWhereWithAggregatesInput | StudentScalarWhereWithAggregatesInput[]
     id?: BigIntWithAggregatesFilter<"Student"> | bigint | number
-    name?: StringWithAggregatesFilter<"Student"> | string
+    name?: StringNullableWithAggregatesFilter<"Student"> | string | null
     roll_number?: StringWithAggregatesFilter<"Student"> | string
+    identification_mode?: StringWithAggregatesFilter<"Student"> | string
     school_class_id?: BigIntWithAggregatesFilter<"Student"> | bigint | number
   }
 
@@ -11044,6 +13648,7 @@ export namespace Prisma {
     room_id?: BigIntFilter<"Bench"> | bigint | number
     room?: XOR<RoomScalarRelationFilter, RoomWhereInput>
     allocations?: AllocationListRelationFilter
+    bench_overrides?: ExamBenchOverrideListRelationFilter
   }
 
   export type BenchOrderByWithRelationInput = {
@@ -11053,6 +13658,7 @@ export namespace Prisma {
     room_id?: SortOrder
     room?: RoomOrderByWithRelationInput
     allocations?: AllocationOrderByRelationAggregateInput
+    bench_overrides?: ExamBenchOverrideOrderByRelationAggregateInput
   }
 
   export type BenchWhereUniqueInput = Prisma.AtLeast<{
@@ -11066,6 +13672,7 @@ export namespace Prisma {
     room_id?: BigIntFilter<"Bench"> | bigint | number
     room?: XOR<RoomScalarRelationFilter, RoomWhereInput>
     allocations?: AllocationListRelationFilter
+    bench_overrides?: ExamBenchOverrideListRelationFilter
   }, "id" | "room_id_bench_number">
 
   export type BenchOrderByWithAggregationInput = {
@@ -11099,8 +13706,11 @@ export namespace Prisma {
     exam_date?: DateTimeFilter<"Exam"> | Date | string
     start_time?: DateTimeFilter<"Exam"> | Date | string
     end_time?: DateTimeFilter<"Exam"> | Date | string
+    session?: StringNullableFilter<"Exam"> | string | null
     registrations?: ExamRegistrationListRelationFilter
     allocations?: AllocationListRelationFilter
+    bench_overrides?: ExamBenchOverrideListRelationFilter
+    exam_classes?: ExamClassListRelationFilter
   }
 
   export type ExamOrderByWithRelationInput = {
@@ -11109,8 +13719,11 @@ export namespace Prisma {
     exam_date?: SortOrder
     start_time?: SortOrder
     end_time?: SortOrder
+    session?: SortOrderInput | SortOrder
     registrations?: ExamRegistrationOrderByRelationAggregateInput
     allocations?: AllocationOrderByRelationAggregateInput
+    bench_overrides?: ExamBenchOverrideOrderByRelationAggregateInput
+    exam_classes?: ExamClassOrderByRelationAggregateInput
   }
 
   export type ExamWhereUniqueInput = Prisma.AtLeast<{
@@ -11122,8 +13735,11 @@ export namespace Prisma {
     exam_date?: DateTimeFilter<"Exam"> | Date | string
     start_time?: DateTimeFilter<"Exam"> | Date | string
     end_time?: DateTimeFilter<"Exam"> | Date | string
+    session?: StringNullableFilter<"Exam"> | string | null
     registrations?: ExamRegistrationListRelationFilter
     allocations?: AllocationListRelationFilter
+    bench_overrides?: ExamBenchOverrideListRelationFilter
+    exam_classes?: ExamClassListRelationFilter
   }, "id">
 
   export type ExamOrderByWithAggregationInput = {
@@ -11132,6 +13748,7 @@ export namespace Prisma {
     exam_date?: SortOrder
     start_time?: SortOrder
     end_time?: SortOrder
+    session?: SortOrderInput | SortOrder
     _count?: ExamCountOrderByAggregateInput
     _avg?: ExamAvgOrderByAggregateInput
     _max?: ExamMaxOrderByAggregateInput
@@ -11148,6 +13765,124 @@ export namespace Prisma {
     exam_date?: DateTimeWithAggregatesFilter<"Exam"> | Date | string
     start_time?: DateTimeWithAggregatesFilter<"Exam"> | Date | string
     end_time?: DateTimeWithAggregatesFilter<"Exam"> | Date | string
+    session?: StringNullableWithAggregatesFilter<"Exam"> | string | null
+  }
+
+  export type ExamBenchOverrideWhereInput = {
+    AND?: ExamBenchOverrideWhereInput | ExamBenchOverrideWhereInput[]
+    OR?: ExamBenchOverrideWhereInput[]
+    NOT?: ExamBenchOverrideWhereInput | ExamBenchOverrideWhereInput[]
+    id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    exam_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    bench_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    override_capacity?: IntFilter<"ExamBenchOverride"> | number
+    created_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
+    updated_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
+    exam?: XOR<ExamScalarRelationFilter, ExamWhereInput>
+    bench?: XOR<BenchScalarRelationFilter, BenchWhereInput>
+  }
+
+  export type ExamBenchOverrideOrderByWithRelationInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    exam?: ExamOrderByWithRelationInput
+    bench?: BenchOrderByWithRelationInput
+  }
+
+  export type ExamBenchOverrideWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    exam_id_bench_id?: ExamBenchOverrideExam_idBench_idCompoundUniqueInput
+    AND?: ExamBenchOverrideWhereInput | ExamBenchOverrideWhereInput[]
+    OR?: ExamBenchOverrideWhereInput[]
+    NOT?: ExamBenchOverrideWhereInput | ExamBenchOverrideWhereInput[]
+    exam_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    bench_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    override_capacity?: IntFilter<"ExamBenchOverride"> | number
+    created_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
+    updated_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
+    exam?: XOR<ExamScalarRelationFilter, ExamWhereInput>
+    bench?: XOR<BenchScalarRelationFilter, BenchWhereInput>
+  }, "id" | "exam_id_bench_id">
+
+  export type ExamBenchOverrideOrderByWithAggregationInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: ExamBenchOverrideCountOrderByAggregateInput
+    _avg?: ExamBenchOverrideAvgOrderByAggregateInput
+    _max?: ExamBenchOverrideMaxOrderByAggregateInput
+    _min?: ExamBenchOverrideMinOrderByAggregateInput
+    _sum?: ExamBenchOverrideSumOrderByAggregateInput
+  }
+
+  export type ExamBenchOverrideScalarWhereWithAggregatesInput = {
+    AND?: ExamBenchOverrideScalarWhereWithAggregatesInput | ExamBenchOverrideScalarWhereWithAggregatesInput[]
+    OR?: ExamBenchOverrideScalarWhereWithAggregatesInput[]
+    NOT?: ExamBenchOverrideScalarWhereWithAggregatesInput | ExamBenchOverrideScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"ExamBenchOverride"> | bigint | number
+    exam_id?: BigIntWithAggregatesFilter<"ExamBenchOverride"> | bigint | number
+    bench_id?: BigIntWithAggregatesFilter<"ExamBenchOverride"> | bigint | number
+    override_capacity?: IntWithAggregatesFilter<"ExamBenchOverride"> | number
+    created_at?: DateTimeWithAggregatesFilter<"ExamBenchOverride"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"ExamBenchOverride"> | Date | string
+  }
+
+  export type ExamClassWhereInput = {
+    AND?: ExamClassWhereInput | ExamClassWhereInput[]
+    OR?: ExamClassWhereInput[]
+    NOT?: ExamClassWhereInput | ExamClassWhereInput[]
+    id?: BigIntFilter<"ExamClass"> | bigint | number
+    exam_id?: BigIntFilter<"ExamClass"> | bigint | number
+    school_class_id?: BigIntFilter<"ExamClass"> | bigint | number
+    exam?: XOR<ExamScalarRelationFilter, ExamWhereInput>
+    school_class?: XOR<SchoolClassScalarRelationFilter, SchoolClassWhereInput>
+  }
+
+  export type ExamClassOrderByWithRelationInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+    exam?: ExamOrderByWithRelationInput
+    school_class?: SchoolClassOrderByWithRelationInput
+  }
+
+  export type ExamClassWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    exam_id_school_class_id?: ExamClassExam_idSchool_class_idCompoundUniqueInput
+    AND?: ExamClassWhereInput | ExamClassWhereInput[]
+    OR?: ExamClassWhereInput[]
+    NOT?: ExamClassWhereInput | ExamClassWhereInput[]
+    exam_id?: BigIntFilter<"ExamClass"> | bigint | number
+    school_class_id?: BigIntFilter<"ExamClass"> | bigint | number
+    exam?: XOR<ExamScalarRelationFilter, ExamWhereInput>
+    school_class?: XOR<SchoolClassScalarRelationFilter, SchoolClassWhereInput>
+  }, "id" | "exam_id_school_class_id">
+
+  export type ExamClassOrderByWithAggregationInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+    _count?: ExamClassCountOrderByAggregateInput
+    _avg?: ExamClassAvgOrderByAggregateInput
+    _max?: ExamClassMaxOrderByAggregateInput
+    _min?: ExamClassMinOrderByAggregateInput
+    _sum?: ExamClassSumOrderByAggregateInput
+  }
+
+  export type ExamClassScalarWhereWithAggregatesInput = {
+    AND?: ExamClassScalarWhereWithAggregatesInput | ExamClassScalarWhereWithAggregatesInput[]
+    OR?: ExamClassScalarWhereWithAggregatesInput[]
+    NOT?: ExamClassScalarWhereWithAggregatesInput | ExamClassScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"ExamClass"> | bigint | number
+    exam_id?: BigIntWithAggregatesFilter<"ExamClass"> | bigint | number
+    school_class_id?: BigIntWithAggregatesFilter<"ExamClass"> | bigint | number
   }
 
   export type ExamRegistrationWhereInput = {
@@ -11366,6 +14101,7 @@ export namespace Prisma {
     class_name: string
     section: string
     students?: StudentCreateNestedManyWithoutSchool_classInput
+    exam_classes?: ExamClassCreateNestedManyWithoutSchool_classInput
   }
 
   export type SchoolClassUncheckedCreateInput = {
@@ -11373,6 +14109,7 @@ export namespace Prisma {
     class_name: string
     section: string
     students?: StudentUncheckedCreateNestedManyWithoutSchool_classInput
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutSchool_classInput
   }
 
   export type SchoolClassUpdateInput = {
@@ -11380,6 +14117,7 @@ export namespace Prisma {
     class_name?: StringFieldUpdateOperationsInput | string
     section?: StringFieldUpdateOperationsInput | string
     students?: StudentUpdateManyWithoutSchool_classNestedInput
+    exam_classes?: ExamClassUpdateManyWithoutSchool_classNestedInput
   }
 
   export type SchoolClassUncheckedUpdateInput = {
@@ -11387,6 +14125,7 @@ export namespace Prisma {
     class_name?: StringFieldUpdateOperationsInput | string
     section?: StringFieldUpdateOperationsInput | string
     students?: StudentUncheckedUpdateManyWithoutSchool_classNestedInput
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutSchool_classNestedInput
   }
 
   export type SchoolClassCreateManyInput = {
@@ -11409,8 +14148,9 @@ export namespace Prisma {
 
   export type StudentCreateInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class: SchoolClassCreateNestedOneWithoutStudentsInput
     registrations?: ExamRegistrationCreateNestedManyWithoutStudentInput
     allocations?: AllocationCreateNestedManyWithoutStudentInput
@@ -11418,8 +14158,9 @@ export namespace Prisma {
 
   export type StudentUncheckedCreateInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class_id: bigint | number
     registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutStudentInput
     allocations?: AllocationUncheckedCreateNestedManyWithoutStudentInput
@@ -11427,8 +14168,9 @@ export namespace Prisma {
 
   export type StudentUpdateInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class?: SchoolClassUpdateOneRequiredWithoutStudentsNestedInput
     registrations?: ExamRegistrationUpdateManyWithoutStudentNestedInput
     allocations?: AllocationUpdateManyWithoutStudentNestedInput
@@ -11436,8 +14178,9 @@ export namespace Prisma {
 
   export type StudentUncheckedUpdateInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
     registrations?: ExamRegistrationUncheckedUpdateManyWithoutStudentNestedInput
     allocations?: AllocationUncheckedUpdateManyWithoutStudentNestedInput
@@ -11445,21 +14188,24 @@ export namespace Prisma {
 
   export type StudentCreateManyInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class_id: bigint | number
   }
 
   export type StudentUpdateManyMutationInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
   }
 
   export type StudentUncheckedUpdateManyInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
@@ -11508,6 +14254,7 @@ export namespace Prisma {
     capacity?: number
     room: RoomCreateNestedOneWithoutBenchesInput
     allocations?: AllocationCreateNestedManyWithoutBenchInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutBenchInput
   }
 
   export type BenchUncheckedCreateInput = {
@@ -11516,6 +14263,7 @@ export namespace Prisma {
     capacity?: number
     room_id: bigint | number
     allocations?: AllocationUncheckedCreateNestedManyWithoutBenchInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutBenchInput
   }
 
   export type BenchUpdateInput = {
@@ -11524,6 +14272,7 @@ export namespace Prisma {
     capacity?: IntFieldUpdateOperationsInput | number
     room?: RoomUpdateOneRequiredWithoutBenchesNestedInput
     allocations?: AllocationUpdateManyWithoutBenchNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutBenchNestedInput
   }
 
   export type BenchUncheckedUpdateInput = {
@@ -11532,6 +14281,7 @@ export namespace Prisma {
     capacity?: IntFieldUpdateOperationsInput | number
     room_id?: BigIntFieldUpdateOperationsInput | bigint | number
     allocations?: AllocationUncheckedUpdateManyWithoutBenchNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutBenchNestedInput
   }
 
   export type BenchCreateManyInput = {
@@ -11560,8 +14310,11 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     registrations?: ExamRegistrationCreateNestedManyWithoutExamInput
     allocations?: AllocationCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassCreateNestedManyWithoutExamInput
   }
 
   export type ExamUncheckedCreateInput = {
@@ -11570,8 +14323,11 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutExamInput
     allocations?: AllocationUncheckedCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutExamInput
   }
 
   export type ExamUpdateInput = {
@@ -11580,8 +14336,11 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: ExamRegistrationUpdateManyWithoutExamNestedInput
     allocations?: AllocationUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUpdateManyWithoutExamNestedInput
   }
 
   export type ExamUncheckedUpdateInput = {
@@ -11590,8 +14349,11 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: ExamRegistrationUncheckedUpdateManyWithoutExamNestedInput
     allocations?: AllocationUncheckedUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutExamNestedInput
   }
 
   export type ExamCreateManyInput = {
@@ -11600,6 +14362,7 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
   }
 
   export type ExamUpdateManyMutationInput = {
@@ -11608,6 +14371,7 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ExamUncheckedUpdateManyInput = {
@@ -11616,6 +14380,108 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ExamBenchOverrideCreateInput = {
+    id?: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    exam: ExamCreateNestedOneWithoutBench_overridesInput
+    bench: BenchCreateNestedOneWithoutBench_overridesInput
+  }
+
+  export type ExamBenchOverrideUncheckedCreateInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    bench_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type ExamBenchOverrideUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    exam?: ExamUpdateOneRequiredWithoutBench_overridesNestedInput
+    bench?: BenchUpdateOneRequiredWithoutBench_overridesNestedInput
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamBenchOverrideCreateManyInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    bench_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type ExamBenchOverrideUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamClassCreateInput = {
+    id?: bigint | number
+    exam: ExamCreateNestedOneWithoutExam_classesInput
+    school_class: SchoolClassCreateNestedOneWithoutExam_classesInput
+  }
+
+  export type ExamClassUncheckedCreateInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    school_class_id: bigint | number
+  }
+
+  export type ExamClassUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam?: ExamUpdateOneRequiredWithoutExam_classesNestedInput
+    school_class?: SchoolClassUpdateOneRequiredWithoutExam_classesNestedInput
+  }
+
+  export type ExamClassUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type ExamClassCreateManyInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    school_class_id: bigint | number
+  }
+
+  export type ExamClassUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type ExamClassUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
   export type ExamRegistrationCreateInput = {
@@ -11906,7 +14772,17 @@ export namespace Prisma {
     none?: StudentWhereInput
   }
 
+  export type ExamClassListRelationFilter = {
+    every?: ExamClassWhereInput
+    some?: ExamClassWhereInput
+    none?: ExamClassWhereInput
+  }
+
   export type StudentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ExamClassOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -11952,6 +14828,21 @@ export namespace Prisma {
     _max?: NestedBigIntFilter<$PrismaModel>
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type SchoolClassScalarRelationFilter = {
     is?: SchoolClassWhereInput
     isNot?: SchoolClassWhereInput
@@ -11986,6 +14877,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     roll_number?: SortOrder
+    identification_mode?: SortOrder
     school_class_id?: SortOrder
   }
 
@@ -11998,6 +14890,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     roll_number?: SortOrder
+    identification_mode?: SortOrder
     school_class_id?: SortOrder
   }
 
@@ -12005,12 +14898,31 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     roll_number?: SortOrder
+    identification_mode?: SortOrder
     school_class_id?: SortOrder
   }
 
   export type StudentSumOrderByAggregateInput = {
     id?: SortOrder
     school_class_id?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type BenchListRelationFilter = {
@@ -12049,6 +14961,16 @@ export namespace Prisma {
   export type RoomScalarRelationFilter = {
     is?: RoomWhereInput
     isNot?: RoomWhereInput
+  }
+
+  export type ExamBenchOverrideListRelationFilter = {
+    every?: ExamBenchOverrideWhereInput
+    some?: ExamBenchOverrideWhereInput
+    none?: ExamBenchOverrideWhereInput
+  }
+
+  export type ExamBenchOverrideOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type BenchRoom_idBench_numberCompoundUniqueInput = {
@@ -12097,6 +15019,7 @@ export namespace Prisma {
     exam_date?: SortOrder
     start_time?: SortOrder
     end_time?: SortOrder
+    session?: SortOrder
   }
 
   export type ExamAvgOrderByAggregateInput = {
@@ -12109,6 +15032,7 @@ export namespace Prisma {
     exam_date?: SortOrder
     start_time?: SortOrder
     end_time?: SortOrder
+    session?: SortOrder
   }
 
   export type ExamMinOrderByAggregateInput = {
@@ -12117,6 +15041,7 @@ export namespace Prisma {
     exam_date?: SortOrder
     start_time?: SortOrder
     end_time?: SortOrder
+    session?: SortOrder
   }
 
   export type ExamSumOrderByAggregateInput = {
@@ -12126,6 +15051,92 @@ export namespace Prisma {
   export type ExamScalarRelationFilter = {
     is?: ExamWhereInput
     isNot?: ExamWhereInput
+  }
+
+  export type BenchScalarRelationFilter = {
+    is?: BenchWhereInput
+    isNot?: BenchWhereInput
+  }
+
+  export type ExamBenchOverrideExam_idBench_idCompoundUniqueInput = {
+    exam_id: bigint | number
+    bench_id: bigint | number
+  }
+
+  export type ExamBenchOverrideCountOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type ExamBenchOverrideAvgOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+  }
+
+  export type ExamBenchOverrideMaxOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type ExamBenchOverrideMinOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type ExamBenchOverrideSumOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    bench_id?: SortOrder
+    override_capacity?: SortOrder
+  }
+
+  export type ExamClassExam_idSchool_class_idCompoundUniqueInput = {
+    exam_id: bigint | number
+    school_class_id: bigint | number
+  }
+
+  export type ExamClassCountOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+  }
+
+  export type ExamClassAvgOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+  }
+
+  export type ExamClassMaxOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+  }
+
+  export type ExamClassMinOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
+  }
+
+  export type ExamClassSumOrderByAggregateInput = {
+    id?: SortOrder
+    exam_id?: SortOrder
+    school_class_id?: SortOrder
   }
 
   export type StudentScalarRelationFilter = {
@@ -12166,11 +15177,6 @@ export namespace Prisma {
     id?: SortOrder
     exam_id?: SortOrder
     student_id?: SortOrder
-  }
-
-  export type BenchScalarRelationFilter = {
-    is?: BenchWhereInput
-    isNot?: BenchWhereInput
   }
 
   export type AllocationExam_idStudent_idCompoundUniqueInput = {
@@ -12255,11 +15261,25 @@ export namespace Prisma {
     connect?: StudentWhereUniqueInput | StudentWhereUniqueInput[]
   }
 
+  export type ExamClassCreateNestedManyWithoutSchool_classInput = {
+    create?: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput> | ExamClassCreateWithoutSchool_classInput[] | ExamClassUncheckedCreateWithoutSchool_classInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutSchool_classInput | ExamClassCreateOrConnectWithoutSchool_classInput[]
+    createMany?: ExamClassCreateManySchool_classInputEnvelope
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+  }
+
   export type StudentUncheckedCreateNestedManyWithoutSchool_classInput = {
     create?: XOR<StudentCreateWithoutSchool_classInput, StudentUncheckedCreateWithoutSchool_classInput> | StudentCreateWithoutSchool_classInput[] | StudentUncheckedCreateWithoutSchool_classInput[]
     connectOrCreate?: StudentCreateOrConnectWithoutSchool_classInput | StudentCreateOrConnectWithoutSchool_classInput[]
     createMany?: StudentCreateManySchool_classInputEnvelope
     connect?: StudentWhereUniqueInput | StudentWhereUniqueInput[]
+  }
+
+  export type ExamClassUncheckedCreateNestedManyWithoutSchool_classInput = {
+    create?: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput> | ExamClassCreateWithoutSchool_classInput[] | ExamClassUncheckedCreateWithoutSchool_classInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutSchool_classInput | ExamClassCreateOrConnectWithoutSchool_classInput[]
+    createMany?: ExamClassCreateManySchool_classInputEnvelope
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
   }
 
   export type BigIntFieldUpdateOperationsInput = {
@@ -12284,6 +15304,20 @@ export namespace Prisma {
     deleteMany?: StudentScalarWhereInput | StudentScalarWhereInput[]
   }
 
+  export type ExamClassUpdateManyWithoutSchool_classNestedInput = {
+    create?: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput> | ExamClassCreateWithoutSchool_classInput[] | ExamClassUncheckedCreateWithoutSchool_classInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutSchool_classInput | ExamClassCreateOrConnectWithoutSchool_classInput[]
+    upsert?: ExamClassUpsertWithWhereUniqueWithoutSchool_classInput | ExamClassUpsertWithWhereUniqueWithoutSchool_classInput[]
+    createMany?: ExamClassCreateManySchool_classInputEnvelope
+    set?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    disconnect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    delete?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    update?: ExamClassUpdateWithWhereUniqueWithoutSchool_classInput | ExamClassUpdateWithWhereUniqueWithoutSchool_classInput[]
+    updateMany?: ExamClassUpdateManyWithWhereWithoutSchool_classInput | ExamClassUpdateManyWithWhereWithoutSchool_classInput[]
+    deleteMany?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
+  }
+
   export type StudentUncheckedUpdateManyWithoutSchool_classNestedInput = {
     create?: XOR<StudentCreateWithoutSchool_classInput, StudentUncheckedCreateWithoutSchool_classInput> | StudentCreateWithoutSchool_classInput[] | StudentUncheckedCreateWithoutSchool_classInput[]
     connectOrCreate?: StudentCreateOrConnectWithoutSchool_classInput | StudentCreateOrConnectWithoutSchool_classInput[]
@@ -12296,6 +15330,20 @@ export namespace Prisma {
     update?: StudentUpdateWithWhereUniqueWithoutSchool_classInput | StudentUpdateWithWhereUniqueWithoutSchool_classInput[]
     updateMany?: StudentUpdateManyWithWhereWithoutSchool_classInput | StudentUpdateManyWithWhereWithoutSchool_classInput[]
     deleteMany?: StudentScalarWhereInput | StudentScalarWhereInput[]
+  }
+
+  export type ExamClassUncheckedUpdateManyWithoutSchool_classNestedInput = {
+    create?: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput> | ExamClassCreateWithoutSchool_classInput[] | ExamClassUncheckedCreateWithoutSchool_classInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutSchool_classInput | ExamClassCreateOrConnectWithoutSchool_classInput[]
+    upsert?: ExamClassUpsertWithWhereUniqueWithoutSchool_classInput | ExamClassUpsertWithWhereUniqueWithoutSchool_classInput[]
+    createMany?: ExamClassCreateManySchool_classInputEnvelope
+    set?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    disconnect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    delete?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    update?: ExamClassUpdateWithWhereUniqueWithoutSchool_classInput | ExamClassUpdateWithWhereUniqueWithoutSchool_classInput[]
+    updateMany?: ExamClassUpdateManyWithWhereWithoutSchool_classInput | ExamClassUpdateManyWithWhereWithoutSchool_classInput[]
+    deleteMany?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
   }
 
   export type SchoolClassCreateNestedOneWithoutStudentsInput = {
@@ -12330,6 +15378,10 @@ export namespace Prisma {
     connectOrCreate?: AllocationCreateOrConnectWithoutStudentInput | AllocationCreateOrConnectWithoutStudentInput[]
     createMany?: AllocationCreateManyStudentInputEnvelope
     connect?: AllocationWhereUniqueInput | AllocationWhereUniqueInput[]
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type SchoolClassUpdateOneRequiredWithoutStudentsNestedInput = {
@@ -12451,11 +15503,25 @@ export namespace Prisma {
     connect?: AllocationWhereUniqueInput | AllocationWhereUniqueInput[]
   }
 
+  export type ExamBenchOverrideCreateNestedManyWithoutBenchInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput> | ExamBenchOverrideCreateWithoutBenchInput[] | ExamBenchOverrideUncheckedCreateWithoutBenchInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutBenchInput | ExamBenchOverrideCreateOrConnectWithoutBenchInput[]
+    createMany?: ExamBenchOverrideCreateManyBenchInputEnvelope
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+  }
+
   export type AllocationUncheckedCreateNestedManyWithoutBenchInput = {
     create?: XOR<AllocationCreateWithoutBenchInput, AllocationUncheckedCreateWithoutBenchInput> | AllocationCreateWithoutBenchInput[] | AllocationUncheckedCreateWithoutBenchInput[]
     connectOrCreate?: AllocationCreateOrConnectWithoutBenchInput | AllocationCreateOrConnectWithoutBenchInput[]
     createMany?: AllocationCreateManyBenchInputEnvelope
     connect?: AllocationWhereUniqueInput | AllocationWhereUniqueInput[]
+  }
+
+  export type ExamBenchOverrideUncheckedCreateNestedManyWithoutBenchInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput> | ExamBenchOverrideCreateWithoutBenchInput[] | ExamBenchOverrideUncheckedCreateWithoutBenchInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutBenchInput | ExamBenchOverrideCreateOrConnectWithoutBenchInput[]
+    createMany?: ExamBenchOverrideCreateManyBenchInputEnvelope
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
   }
 
   export type RoomUpdateOneRequiredWithoutBenchesNestedInput = {
@@ -12480,6 +15546,20 @@ export namespace Prisma {
     deleteMany?: AllocationScalarWhereInput | AllocationScalarWhereInput[]
   }
 
+  export type ExamBenchOverrideUpdateManyWithoutBenchNestedInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput> | ExamBenchOverrideCreateWithoutBenchInput[] | ExamBenchOverrideUncheckedCreateWithoutBenchInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutBenchInput | ExamBenchOverrideCreateOrConnectWithoutBenchInput[]
+    upsert?: ExamBenchOverrideUpsertWithWhereUniqueWithoutBenchInput | ExamBenchOverrideUpsertWithWhereUniqueWithoutBenchInput[]
+    createMany?: ExamBenchOverrideCreateManyBenchInputEnvelope
+    set?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    disconnect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    delete?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    update?: ExamBenchOverrideUpdateWithWhereUniqueWithoutBenchInput | ExamBenchOverrideUpdateWithWhereUniqueWithoutBenchInput[]
+    updateMany?: ExamBenchOverrideUpdateManyWithWhereWithoutBenchInput | ExamBenchOverrideUpdateManyWithWhereWithoutBenchInput[]
+    deleteMany?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
+  }
+
   export type AllocationUncheckedUpdateManyWithoutBenchNestedInput = {
     create?: XOR<AllocationCreateWithoutBenchInput, AllocationUncheckedCreateWithoutBenchInput> | AllocationCreateWithoutBenchInput[] | AllocationUncheckedCreateWithoutBenchInput[]
     connectOrCreate?: AllocationCreateOrConnectWithoutBenchInput | AllocationCreateOrConnectWithoutBenchInput[]
@@ -12492,6 +15572,20 @@ export namespace Prisma {
     update?: AllocationUpdateWithWhereUniqueWithoutBenchInput | AllocationUpdateWithWhereUniqueWithoutBenchInput[]
     updateMany?: AllocationUpdateManyWithWhereWithoutBenchInput | AllocationUpdateManyWithWhereWithoutBenchInput[]
     deleteMany?: AllocationScalarWhereInput | AllocationScalarWhereInput[]
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateManyWithoutBenchNestedInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput> | ExamBenchOverrideCreateWithoutBenchInput[] | ExamBenchOverrideUncheckedCreateWithoutBenchInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutBenchInput | ExamBenchOverrideCreateOrConnectWithoutBenchInput[]
+    upsert?: ExamBenchOverrideUpsertWithWhereUniqueWithoutBenchInput | ExamBenchOverrideUpsertWithWhereUniqueWithoutBenchInput[]
+    createMany?: ExamBenchOverrideCreateManyBenchInputEnvelope
+    set?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    disconnect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    delete?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    update?: ExamBenchOverrideUpdateWithWhereUniqueWithoutBenchInput | ExamBenchOverrideUpdateWithWhereUniqueWithoutBenchInput[]
+    updateMany?: ExamBenchOverrideUpdateManyWithWhereWithoutBenchInput | ExamBenchOverrideUpdateManyWithWhereWithoutBenchInput[]
+    deleteMany?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
   }
 
   export type ExamRegistrationCreateNestedManyWithoutExamInput = {
@@ -12508,6 +15602,20 @@ export namespace Prisma {
     connect?: AllocationWhereUniqueInput | AllocationWhereUniqueInput[]
   }
 
+  export type ExamBenchOverrideCreateNestedManyWithoutExamInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput> | ExamBenchOverrideCreateWithoutExamInput[] | ExamBenchOverrideUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutExamInput | ExamBenchOverrideCreateOrConnectWithoutExamInput[]
+    createMany?: ExamBenchOverrideCreateManyExamInputEnvelope
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+  }
+
+  export type ExamClassCreateNestedManyWithoutExamInput = {
+    create?: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput> | ExamClassCreateWithoutExamInput[] | ExamClassUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutExamInput | ExamClassCreateOrConnectWithoutExamInput[]
+    createMany?: ExamClassCreateManyExamInputEnvelope
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+  }
+
   export type ExamRegistrationUncheckedCreateNestedManyWithoutExamInput = {
     create?: XOR<ExamRegistrationCreateWithoutExamInput, ExamRegistrationUncheckedCreateWithoutExamInput> | ExamRegistrationCreateWithoutExamInput[] | ExamRegistrationUncheckedCreateWithoutExamInput[]
     connectOrCreate?: ExamRegistrationCreateOrConnectWithoutExamInput | ExamRegistrationCreateOrConnectWithoutExamInput[]
@@ -12520,6 +15628,20 @@ export namespace Prisma {
     connectOrCreate?: AllocationCreateOrConnectWithoutExamInput | AllocationCreateOrConnectWithoutExamInput[]
     createMany?: AllocationCreateManyExamInputEnvelope
     connect?: AllocationWhereUniqueInput | AllocationWhereUniqueInput[]
+  }
+
+  export type ExamBenchOverrideUncheckedCreateNestedManyWithoutExamInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput> | ExamBenchOverrideCreateWithoutExamInput[] | ExamBenchOverrideUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutExamInput | ExamBenchOverrideCreateOrConnectWithoutExamInput[]
+    createMany?: ExamBenchOverrideCreateManyExamInputEnvelope
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+  }
+
+  export type ExamClassUncheckedCreateNestedManyWithoutExamInput = {
+    create?: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput> | ExamClassCreateWithoutExamInput[] | ExamClassUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutExamInput | ExamClassCreateOrConnectWithoutExamInput[]
+    createMany?: ExamClassCreateManyExamInputEnvelope
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
   }
 
   export type ExamRegistrationUpdateManyWithoutExamNestedInput = {
@@ -12550,6 +15672,34 @@ export namespace Prisma {
     deleteMany?: AllocationScalarWhereInput | AllocationScalarWhereInput[]
   }
 
+  export type ExamBenchOverrideUpdateManyWithoutExamNestedInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput> | ExamBenchOverrideCreateWithoutExamInput[] | ExamBenchOverrideUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutExamInput | ExamBenchOverrideCreateOrConnectWithoutExamInput[]
+    upsert?: ExamBenchOverrideUpsertWithWhereUniqueWithoutExamInput | ExamBenchOverrideUpsertWithWhereUniqueWithoutExamInput[]
+    createMany?: ExamBenchOverrideCreateManyExamInputEnvelope
+    set?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    disconnect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    delete?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    update?: ExamBenchOverrideUpdateWithWhereUniqueWithoutExamInput | ExamBenchOverrideUpdateWithWhereUniqueWithoutExamInput[]
+    updateMany?: ExamBenchOverrideUpdateManyWithWhereWithoutExamInput | ExamBenchOverrideUpdateManyWithWhereWithoutExamInput[]
+    deleteMany?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
+  }
+
+  export type ExamClassUpdateManyWithoutExamNestedInput = {
+    create?: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput> | ExamClassCreateWithoutExamInput[] | ExamClassUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutExamInput | ExamClassCreateOrConnectWithoutExamInput[]
+    upsert?: ExamClassUpsertWithWhereUniqueWithoutExamInput | ExamClassUpsertWithWhereUniqueWithoutExamInput[]
+    createMany?: ExamClassCreateManyExamInputEnvelope
+    set?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    disconnect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    delete?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    update?: ExamClassUpdateWithWhereUniqueWithoutExamInput | ExamClassUpdateWithWhereUniqueWithoutExamInput[]
+    updateMany?: ExamClassUpdateManyWithWhereWithoutExamInput | ExamClassUpdateManyWithWhereWithoutExamInput[]
+    deleteMany?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
+  }
+
   export type ExamRegistrationUncheckedUpdateManyWithoutExamNestedInput = {
     create?: XOR<ExamRegistrationCreateWithoutExamInput, ExamRegistrationUncheckedCreateWithoutExamInput> | ExamRegistrationCreateWithoutExamInput[] | ExamRegistrationUncheckedCreateWithoutExamInput[]
     connectOrCreate?: ExamRegistrationCreateOrConnectWithoutExamInput | ExamRegistrationCreateOrConnectWithoutExamInput[]
@@ -12576,6 +15726,90 @@ export namespace Prisma {
     update?: AllocationUpdateWithWhereUniqueWithoutExamInput | AllocationUpdateWithWhereUniqueWithoutExamInput[]
     updateMany?: AllocationUpdateManyWithWhereWithoutExamInput | AllocationUpdateManyWithWhereWithoutExamInput[]
     deleteMany?: AllocationScalarWhereInput | AllocationScalarWhereInput[]
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateManyWithoutExamNestedInput = {
+    create?: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput> | ExamBenchOverrideCreateWithoutExamInput[] | ExamBenchOverrideUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamBenchOverrideCreateOrConnectWithoutExamInput | ExamBenchOverrideCreateOrConnectWithoutExamInput[]
+    upsert?: ExamBenchOverrideUpsertWithWhereUniqueWithoutExamInput | ExamBenchOverrideUpsertWithWhereUniqueWithoutExamInput[]
+    createMany?: ExamBenchOverrideCreateManyExamInputEnvelope
+    set?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    disconnect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    delete?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    connect?: ExamBenchOverrideWhereUniqueInput | ExamBenchOverrideWhereUniqueInput[]
+    update?: ExamBenchOverrideUpdateWithWhereUniqueWithoutExamInput | ExamBenchOverrideUpdateWithWhereUniqueWithoutExamInput[]
+    updateMany?: ExamBenchOverrideUpdateManyWithWhereWithoutExamInput | ExamBenchOverrideUpdateManyWithWhereWithoutExamInput[]
+    deleteMany?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
+  }
+
+  export type ExamClassUncheckedUpdateManyWithoutExamNestedInput = {
+    create?: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput> | ExamClassCreateWithoutExamInput[] | ExamClassUncheckedCreateWithoutExamInput[]
+    connectOrCreate?: ExamClassCreateOrConnectWithoutExamInput | ExamClassCreateOrConnectWithoutExamInput[]
+    upsert?: ExamClassUpsertWithWhereUniqueWithoutExamInput | ExamClassUpsertWithWhereUniqueWithoutExamInput[]
+    createMany?: ExamClassCreateManyExamInputEnvelope
+    set?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    disconnect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    delete?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    connect?: ExamClassWhereUniqueInput | ExamClassWhereUniqueInput[]
+    update?: ExamClassUpdateWithWhereUniqueWithoutExamInput | ExamClassUpdateWithWhereUniqueWithoutExamInput[]
+    updateMany?: ExamClassUpdateManyWithWhereWithoutExamInput | ExamClassUpdateManyWithWhereWithoutExamInput[]
+    deleteMany?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
+  }
+
+  export type ExamCreateNestedOneWithoutBench_overridesInput = {
+    create?: XOR<ExamCreateWithoutBench_overridesInput, ExamUncheckedCreateWithoutBench_overridesInput>
+    connectOrCreate?: ExamCreateOrConnectWithoutBench_overridesInput
+    connect?: ExamWhereUniqueInput
+  }
+
+  export type BenchCreateNestedOneWithoutBench_overridesInput = {
+    create?: XOR<BenchCreateWithoutBench_overridesInput, BenchUncheckedCreateWithoutBench_overridesInput>
+    connectOrCreate?: BenchCreateOrConnectWithoutBench_overridesInput
+    connect?: BenchWhereUniqueInput
+  }
+
+  export type ExamUpdateOneRequiredWithoutBench_overridesNestedInput = {
+    create?: XOR<ExamCreateWithoutBench_overridesInput, ExamUncheckedCreateWithoutBench_overridesInput>
+    connectOrCreate?: ExamCreateOrConnectWithoutBench_overridesInput
+    upsert?: ExamUpsertWithoutBench_overridesInput
+    connect?: ExamWhereUniqueInput
+    update?: XOR<XOR<ExamUpdateToOneWithWhereWithoutBench_overridesInput, ExamUpdateWithoutBench_overridesInput>, ExamUncheckedUpdateWithoutBench_overridesInput>
+  }
+
+  export type BenchUpdateOneRequiredWithoutBench_overridesNestedInput = {
+    create?: XOR<BenchCreateWithoutBench_overridesInput, BenchUncheckedCreateWithoutBench_overridesInput>
+    connectOrCreate?: BenchCreateOrConnectWithoutBench_overridesInput
+    upsert?: BenchUpsertWithoutBench_overridesInput
+    connect?: BenchWhereUniqueInput
+    update?: XOR<XOR<BenchUpdateToOneWithWhereWithoutBench_overridesInput, BenchUpdateWithoutBench_overridesInput>, BenchUncheckedUpdateWithoutBench_overridesInput>
+  }
+
+  export type ExamCreateNestedOneWithoutExam_classesInput = {
+    create?: XOR<ExamCreateWithoutExam_classesInput, ExamUncheckedCreateWithoutExam_classesInput>
+    connectOrCreate?: ExamCreateOrConnectWithoutExam_classesInput
+    connect?: ExamWhereUniqueInput
+  }
+
+  export type SchoolClassCreateNestedOneWithoutExam_classesInput = {
+    create?: XOR<SchoolClassCreateWithoutExam_classesInput, SchoolClassUncheckedCreateWithoutExam_classesInput>
+    connectOrCreate?: SchoolClassCreateOrConnectWithoutExam_classesInput
+    connect?: SchoolClassWhereUniqueInput
+  }
+
+  export type ExamUpdateOneRequiredWithoutExam_classesNestedInput = {
+    create?: XOR<ExamCreateWithoutExam_classesInput, ExamUncheckedCreateWithoutExam_classesInput>
+    connectOrCreate?: ExamCreateOrConnectWithoutExam_classesInput
+    upsert?: ExamUpsertWithoutExam_classesInput
+    connect?: ExamWhereUniqueInput
+    update?: XOR<XOR<ExamUpdateToOneWithWhereWithoutExam_classesInput, ExamUpdateWithoutExam_classesInput>, ExamUncheckedUpdateWithoutExam_classesInput>
+  }
+
+  export type SchoolClassUpdateOneRequiredWithoutExam_classesNestedInput = {
+    create?: XOR<SchoolClassCreateWithoutExam_classesInput, SchoolClassUncheckedCreateWithoutExam_classesInput>
+    connectOrCreate?: SchoolClassCreateOrConnectWithoutExam_classesInput
+    upsert?: SchoolClassUpsertWithoutExam_classesInput
+    connect?: SchoolClassWhereUniqueInput
+    update?: XOR<XOR<SchoolClassUpdateToOneWithWhereWithoutExam_classesInput, SchoolClassUpdateWithoutExam_classesInput>, SchoolClassUncheckedUpdateWithoutExam_classesInput>
   }
 
   export type ExamCreateNestedOneWithoutRegistrationsInput = {
@@ -12818,18 +16052,51 @@ export namespace Prisma {
     _max?: NestedBigIntFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type StudentCreateWithoutSchool_classInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     registrations?: ExamRegistrationCreateNestedManyWithoutStudentInput
     allocations?: AllocationCreateNestedManyWithoutStudentInput
   }
 
   export type StudentUncheckedCreateWithoutSchool_classInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutStudentInput
     allocations?: AllocationUncheckedCreateNestedManyWithoutStudentInput
   }
@@ -12841,6 +16108,26 @@ export namespace Prisma {
 
   export type StudentCreateManySchool_classInputEnvelope = {
     data: StudentCreateManySchool_classInput | StudentCreateManySchool_classInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ExamClassCreateWithoutSchool_classInput = {
+    id?: bigint | number
+    exam: ExamCreateNestedOneWithoutExam_classesInput
+  }
+
+  export type ExamClassUncheckedCreateWithoutSchool_classInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+  }
+
+  export type ExamClassCreateOrConnectWithoutSchool_classInput = {
+    where: ExamClassWhereUniqueInput
+    create: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput>
+  }
+
+  export type ExamClassCreateManySchool_classInputEnvelope = {
+    data: ExamClassCreateManySchool_classInput | ExamClassCreateManySchool_classInput[]
     skipDuplicates?: boolean
   }
 
@@ -12865,21 +16152,49 @@ export namespace Prisma {
     OR?: StudentScalarWhereInput[]
     NOT?: StudentScalarWhereInput | StudentScalarWhereInput[]
     id?: BigIntFilter<"Student"> | bigint | number
-    name?: StringFilter<"Student"> | string
+    name?: StringNullableFilter<"Student"> | string | null
     roll_number?: StringFilter<"Student"> | string
+    identification_mode?: StringFilter<"Student"> | string
     school_class_id?: BigIntFilter<"Student"> | bigint | number
+  }
+
+  export type ExamClassUpsertWithWhereUniqueWithoutSchool_classInput = {
+    where: ExamClassWhereUniqueInput
+    update: XOR<ExamClassUpdateWithoutSchool_classInput, ExamClassUncheckedUpdateWithoutSchool_classInput>
+    create: XOR<ExamClassCreateWithoutSchool_classInput, ExamClassUncheckedCreateWithoutSchool_classInput>
+  }
+
+  export type ExamClassUpdateWithWhereUniqueWithoutSchool_classInput = {
+    where: ExamClassWhereUniqueInput
+    data: XOR<ExamClassUpdateWithoutSchool_classInput, ExamClassUncheckedUpdateWithoutSchool_classInput>
+  }
+
+  export type ExamClassUpdateManyWithWhereWithoutSchool_classInput = {
+    where: ExamClassScalarWhereInput
+    data: XOR<ExamClassUpdateManyMutationInput, ExamClassUncheckedUpdateManyWithoutSchool_classInput>
+  }
+
+  export type ExamClassScalarWhereInput = {
+    AND?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
+    OR?: ExamClassScalarWhereInput[]
+    NOT?: ExamClassScalarWhereInput | ExamClassScalarWhereInput[]
+    id?: BigIntFilter<"ExamClass"> | bigint | number
+    exam_id?: BigIntFilter<"ExamClass"> | bigint | number
+    school_class_id?: BigIntFilter<"ExamClass"> | bigint | number
   }
 
   export type SchoolClassCreateWithoutStudentsInput = {
     id?: bigint | number
     class_name: string
     section: string
+    exam_classes?: ExamClassCreateNestedManyWithoutSchool_classInput
   }
 
   export type SchoolClassUncheckedCreateWithoutStudentsInput = {
     id?: bigint | number
     class_name: string
     section: string
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutSchool_classInput
   }
 
   export type SchoolClassCreateOrConnectWithoutStudentsInput = {
@@ -12946,12 +16261,14 @@ export namespace Prisma {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
     class_name?: StringFieldUpdateOperationsInput | string
     section?: StringFieldUpdateOperationsInput | string
+    exam_classes?: ExamClassUpdateManyWithoutSchool_classNestedInput
   }
 
   export type SchoolClassUncheckedUpdateWithoutStudentsInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
     class_name?: StringFieldUpdateOperationsInput | string
     section?: StringFieldUpdateOperationsInput | string
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutSchool_classNestedInput
   }
 
   export type ExamRegistrationUpsertWithWhereUniqueWithoutStudentInput = {
@@ -13011,6 +16328,7 @@ export namespace Prisma {
     bench_number: number
     capacity?: number
     allocations?: AllocationCreateNestedManyWithoutBenchInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutBenchInput
   }
 
   export type BenchUncheckedCreateWithoutRoomInput = {
@@ -13018,6 +16336,7 @@ export namespace Prisma {
     bench_number: number
     capacity?: number
     allocations?: AllocationUncheckedCreateNestedManyWithoutBenchInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutBenchInput
   }
 
   export type BenchCreateOrConnectWithoutRoomInput = {
@@ -13095,6 +16414,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ExamBenchOverrideCreateWithoutBenchInput = {
+    id?: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    exam: ExamCreateNestedOneWithoutBench_overridesInput
+  }
+
+  export type ExamBenchOverrideUncheckedCreateWithoutBenchInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type ExamBenchOverrideCreateOrConnectWithoutBenchInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    create: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput>
+  }
+
+  export type ExamBenchOverrideCreateManyBenchInputEnvelope = {
+    data: ExamBenchOverrideCreateManyBenchInput | ExamBenchOverrideCreateManyBenchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RoomUpsertWithoutBenchesInput = {
     update: XOR<RoomUpdateWithoutBenchesInput, RoomUncheckedUpdateWithoutBenchesInput>
     create: XOR<RoomCreateWithoutBenchesInput, RoomUncheckedCreateWithoutBenchesInput>
@@ -13130,6 +16475,34 @@ export namespace Prisma {
   export type AllocationUpdateManyWithWhereWithoutBenchInput = {
     where: AllocationScalarWhereInput
     data: XOR<AllocationUpdateManyMutationInput, AllocationUncheckedUpdateManyWithoutBenchInput>
+  }
+
+  export type ExamBenchOverrideUpsertWithWhereUniqueWithoutBenchInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    update: XOR<ExamBenchOverrideUpdateWithoutBenchInput, ExamBenchOverrideUncheckedUpdateWithoutBenchInput>
+    create: XOR<ExamBenchOverrideCreateWithoutBenchInput, ExamBenchOverrideUncheckedCreateWithoutBenchInput>
+  }
+
+  export type ExamBenchOverrideUpdateWithWhereUniqueWithoutBenchInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    data: XOR<ExamBenchOverrideUpdateWithoutBenchInput, ExamBenchOverrideUncheckedUpdateWithoutBenchInput>
+  }
+
+  export type ExamBenchOverrideUpdateManyWithWhereWithoutBenchInput = {
+    where: ExamBenchOverrideScalarWhereInput
+    data: XOR<ExamBenchOverrideUpdateManyMutationInput, ExamBenchOverrideUncheckedUpdateManyWithoutBenchInput>
+  }
+
+  export type ExamBenchOverrideScalarWhereInput = {
+    AND?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
+    OR?: ExamBenchOverrideScalarWhereInput[]
+    NOT?: ExamBenchOverrideScalarWhereInput | ExamBenchOverrideScalarWhereInput[]
+    id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    exam_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    bench_id?: BigIntFilter<"ExamBenchOverride"> | bigint | number
+    override_capacity?: IntFilter<"ExamBenchOverride"> | number
+    created_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
+    updated_at?: DateTimeFilter<"ExamBenchOverride"> | Date | string
   }
 
   export type ExamRegistrationCreateWithoutExamInput = {
@@ -13176,6 +16549,52 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ExamBenchOverrideCreateWithoutExamInput = {
+    id?: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    bench: BenchCreateNestedOneWithoutBench_overridesInput
+  }
+
+  export type ExamBenchOverrideUncheckedCreateWithoutExamInput = {
+    id?: bigint | number
+    bench_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type ExamBenchOverrideCreateOrConnectWithoutExamInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    create: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput>
+  }
+
+  export type ExamBenchOverrideCreateManyExamInputEnvelope = {
+    data: ExamBenchOverrideCreateManyExamInput | ExamBenchOverrideCreateManyExamInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ExamClassCreateWithoutExamInput = {
+    id?: bigint | number
+    school_class: SchoolClassCreateNestedOneWithoutExam_classesInput
+  }
+
+  export type ExamClassUncheckedCreateWithoutExamInput = {
+    id?: bigint | number
+    school_class_id: bigint | number
+  }
+
+  export type ExamClassCreateOrConnectWithoutExamInput = {
+    where: ExamClassWhereUniqueInput
+    create: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput>
+  }
+
+  export type ExamClassCreateManyExamInputEnvelope = {
+    data: ExamClassCreateManyExamInput | ExamClassCreateManyExamInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ExamRegistrationUpsertWithWhereUniqueWithoutExamInput = {
     where: ExamRegistrationWhereUniqueInput
     update: XOR<ExamRegistrationUpdateWithoutExamInput, ExamRegistrationUncheckedUpdateWithoutExamInput>
@@ -13208,13 +16627,268 @@ export namespace Prisma {
     data: XOR<AllocationUpdateManyMutationInput, AllocationUncheckedUpdateManyWithoutExamInput>
   }
 
+  export type ExamBenchOverrideUpsertWithWhereUniqueWithoutExamInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    update: XOR<ExamBenchOverrideUpdateWithoutExamInput, ExamBenchOverrideUncheckedUpdateWithoutExamInput>
+    create: XOR<ExamBenchOverrideCreateWithoutExamInput, ExamBenchOverrideUncheckedCreateWithoutExamInput>
+  }
+
+  export type ExamBenchOverrideUpdateWithWhereUniqueWithoutExamInput = {
+    where: ExamBenchOverrideWhereUniqueInput
+    data: XOR<ExamBenchOverrideUpdateWithoutExamInput, ExamBenchOverrideUncheckedUpdateWithoutExamInput>
+  }
+
+  export type ExamBenchOverrideUpdateManyWithWhereWithoutExamInput = {
+    where: ExamBenchOverrideScalarWhereInput
+    data: XOR<ExamBenchOverrideUpdateManyMutationInput, ExamBenchOverrideUncheckedUpdateManyWithoutExamInput>
+  }
+
+  export type ExamClassUpsertWithWhereUniqueWithoutExamInput = {
+    where: ExamClassWhereUniqueInput
+    update: XOR<ExamClassUpdateWithoutExamInput, ExamClassUncheckedUpdateWithoutExamInput>
+    create: XOR<ExamClassCreateWithoutExamInput, ExamClassUncheckedCreateWithoutExamInput>
+  }
+
+  export type ExamClassUpdateWithWhereUniqueWithoutExamInput = {
+    where: ExamClassWhereUniqueInput
+    data: XOR<ExamClassUpdateWithoutExamInput, ExamClassUncheckedUpdateWithoutExamInput>
+  }
+
+  export type ExamClassUpdateManyWithWhereWithoutExamInput = {
+    where: ExamClassScalarWhereInput
+    data: XOR<ExamClassUpdateManyMutationInput, ExamClassUncheckedUpdateManyWithoutExamInput>
+  }
+
+  export type ExamCreateWithoutBench_overridesInput = {
+    id?: bigint | number
+    subject: string
+    exam_date: Date | string
+    start_time: Date | string
+    end_time: Date | string
+    session?: string | null
+    registrations?: ExamRegistrationCreateNestedManyWithoutExamInput
+    allocations?: AllocationCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassCreateNestedManyWithoutExamInput
+  }
+
+  export type ExamUncheckedCreateWithoutBench_overridesInput = {
+    id?: bigint | number
+    subject: string
+    exam_date: Date | string
+    start_time: Date | string
+    end_time: Date | string
+    session?: string | null
+    registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutExamInput
+    allocations?: AllocationUncheckedCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutExamInput
+  }
+
+  export type ExamCreateOrConnectWithoutBench_overridesInput = {
+    where: ExamWhereUniqueInput
+    create: XOR<ExamCreateWithoutBench_overridesInput, ExamUncheckedCreateWithoutBench_overridesInput>
+  }
+
+  export type BenchCreateWithoutBench_overridesInput = {
+    id?: bigint | number
+    bench_number: number
+    capacity?: number
+    room: RoomCreateNestedOneWithoutBenchesInput
+    allocations?: AllocationCreateNestedManyWithoutBenchInput
+  }
+
+  export type BenchUncheckedCreateWithoutBench_overridesInput = {
+    id?: bigint | number
+    bench_number: number
+    capacity?: number
+    room_id: bigint | number
+    allocations?: AllocationUncheckedCreateNestedManyWithoutBenchInput
+  }
+
+  export type BenchCreateOrConnectWithoutBench_overridesInput = {
+    where: BenchWhereUniqueInput
+    create: XOR<BenchCreateWithoutBench_overridesInput, BenchUncheckedCreateWithoutBench_overridesInput>
+  }
+
+  export type ExamUpsertWithoutBench_overridesInput = {
+    update: XOR<ExamUpdateWithoutBench_overridesInput, ExamUncheckedUpdateWithoutBench_overridesInput>
+    create: XOR<ExamCreateWithoutBench_overridesInput, ExamUncheckedCreateWithoutBench_overridesInput>
+    where?: ExamWhereInput
+  }
+
+  export type ExamUpdateToOneWithWhereWithoutBench_overridesInput = {
+    where?: ExamWhereInput
+    data: XOR<ExamUpdateWithoutBench_overridesInput, ExamUncheckedUpdateWithoutBench_overridesInput>
+  }
+
+  export type ExamUpdateWithoutBench_overridesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    subject?: StringFieldUpdateOperationsInput | string
+    exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    start_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: ExamRegistrationUpdateManyWithoutExamNestedInput
+    allocations?: AllocationUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUpdateManyWithoutExamNestedInput
+  }
+
+  export type ExamUncheckedUpdateWithoutBench_overridesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    subject?: StringFieldUpdateOperationsInput | string
+    exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    start_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: ExamRegistrationUncheckedUpdateManyWithoutExamNestedInput
+    allocations?: AllocationUncheckedUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutExamNestedInput
+  }
+
+  export type BenchUpsertWithoutBench_overridesInput = {
+    update: XOR<BenchUpdateWithoutBench_overridesInput, BenchUncheckedUpdateWithoutBench_overridesInput>
+    create: XOR<BenchCreateWithoutBench_overridesInput, BenchUncheckedCreateWithoutBench_overridesInput>
+    where?: BenchWhereInput
+  }
+
+  export type BenchUpdateToOneWithWhereWithoutBench_overridesInput = {
+    where?: BenchWhereInput
+    data: XOR<BenchUpdateWithoutBench_overridesInput, BenchUncheckedUpdateWithoutBench_overridesInput>
+  }
+
+  export type BenchUpdateWithoutBench_overridesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_number?: IntFieldUpdateOperationsInput | number
+    capacity?: IntFieldUpdateOperationsInput | number
+    room?: RoomUpdateOneRequiredWithoutBenchesNestedInput
+    allocations?: AllocationUpdateManyWithoutBenchNestedInput
+  }
+
+  export type BenchUncheckedUpdateWithoutBench_overridesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_number?: IntFieldUpdateOperationsInput | number
+    capacity?: IntFieldUpdateOperationsInput | number
+    room_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    allocations?: AllocationUncheckedUpdateManyWithoutBenchNestedInput
+  }
+
+  export type ExamCreateWithoutExam_classesInput = {
+    id?: bigint | number
+    subject: string
+    exam_date: Date | string
+    start_time: Date | string
+    end_time: Date | string
+    session?: string | null
+    registrations?: ExamRegistrationCreateNestedManyWithoutExamInput
+    allocations?: AllocationCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutExamInput
+  }
+
+  export type ExamUncheckedCreateWithoutExam_classesInput = {
+    id?: bigint | number
+    subject: string
+    exam_date: Date | string
+    start_time: Date | string
+    end_time: Date | string
+    session?: string | null
+    registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutExamInput
+    allocations?: AllocationUncheckedCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutExamInput
+  }
+
+  export type ExamCreateOrConnectWithoutExam_classesInput = {
+    where: ExamWhereUniqueInput
+    create: XOR<ExamCreateWithoutExam_classesInput, ExamUncheckedCreateWithoutExam_classesInput>
+  }
+
+  export type SchoolClassCreateWithoutExam_classesInput = {
+    id?: bigint | number
+    class_name: string
+    section: string
+    students?: StudentCreateNestedManyWithoutSchool_classInput
+  }
+
+  export type SchoolClassUncheckedCreateWithoutExam_classesInput = {
+    id?: bigint | number
+    class_name: string
+    section: string
+    students?: StudentUncheckedCreateNestedManyWithoutSchool_classInput
+  }
+
+  export type SchoolClassCreateOrConnectWithoutExam_classesInput = {
+    where: SchoolClassWhereUniqueInput
+    create: XOR<SchoolClassCreateWithoutExam_classesInput, SchoolClassUncheckedCreateWithoutExam_classesInput>
+  }
+
+  export type ExamUpsertWithoutExam_classesInput = {
+    update: XOR<ExamUpdateWithoutExam_classesInput, ExamUncheckedUpdateWithoutExam_classesInput>
+    create: XOR<ExamCreateWithoutExam_classesInput, ExamUncheckedCreateWithoutExam_classesInput>
+    where?: ExamWhereInput
+  }
+
+  export type ExamUpdateToOneWithWhereWithoutExam_classesInput = {
+    where?: ExamWhereInput
+    data: XOR<ExamUpdateWithoutExam_classesInput, ExamUncheckedUpdateWithoutExam_classesInput>
+  }
+
+  export type ExamUpdateWithoutExam_classesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    subject?: StringFieldUpdateOperationsInput | string
+    exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    start_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: ExamRegistrationUpdateManyWithoutExamNestedInput
+    allocations?: AllocationUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutExamNestedInput
+  }
+
+  export type ExamUncheckedUpdateWithoutExam_classesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    subject?: StringFieldUpdateOperationsInput | string
+    exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    start_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: ExamRegistrationUncheckedUpdateManyWithoutExamNestedInput
+    allocations?: AllocationUncheckedUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutExamNestedInput
+  }
+
+  export type SchoolClassUpsertWithoutExam_classesInput = {
+    update: XOR<SchoolClassUpdateWithoutExam_classesInput, SchoolClassUncheckedUpdateWithoutExam_classesInput>
+    create: XOR<SchoolClassCreateWithoutExam_classesInput, SchoolClassUncheckedCreateWithoutExam_classesInput>
+    where?: SchoolClassWhereInput
+  }
+
+  export type SchoolClassUpdateToOneWithWhereWithoutExam_classesInput = {
+    where?: SchoolClassWhereInput
+    data: XOR<SchoolClassUpdateWithoutExam_classesInput, SchoolClassUncheckedUpdateWithoutExam_classesInput>
+  }
+
+  export type SchoolClassUpdateWithoutExam_classesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    class_name?: StringFieldUpdateOperationsInput | string
+    section?: StringFieldUpdateOperationsInput | string
+    students?: StudentUpdateManyWithoutSchool_classNestedInput
+  }
+
+  export type SchoolClassUncheckedUpdateWithoutExam_classesInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    class_name?: StringFieldUpdateOperationsInput | string
+    section?: StringFieldUpdateOperationsInput | string
+    students?: StudentUncheckedUpdateManyWithoutSchool_classNestedInput
+  }
+
   export type ExamCreateWithoutRegistrationsInput = {
     id?: bigint | number
     subject: string
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     allocations?: AllocationCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassCreateNestedManyWithoutExamInput
   }
 
   export type ExamUncheckedCreateWithoutRegistrationsInput = {
@@ -13223,7 +16897,10 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     allocations?: AllocationUncheckedCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutExamInput
   }
 
   export type ExamCreateOrConnectWithoutRegistrationsInput = {
@@ -13233,16 +16910,18 @@ export namespace Prisma {
 
   export type StudentCreateWithoutRegistrationsInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class: SchoolClassCreateNestedOneWithoutStudentsInput
     allocations?: AllocationCreateNestedManyWithoutStudentInput
   }
 
   export type StudentUncheckedCreateWithoutRegistrationsInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class_id: bigint | number
     allocations?: AllocationUncheckedCreateNestedManyWithoutStudentInput
   }
@@ -13269,7 +16948,10 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     allocations?: AllocationUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUpdateManyWithoutExamNestedInput
   }
 
   export type ExamUncheckedUpdateWithoutRegistrationsInput = {
@@ -13278,7 +16960,10 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     allocations?: AllocationUncheckedUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutExamNestedInput
   }
 
   export type StudentUpsertWithoutRegistrationsInput = {
@@ -13294,16 +16979,18 @@ export namespace Prisma {
 
   export type StudentUpdateWithoutRegistrationsInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class?: SchoolClassUpdateOneRequiredWithoutStudentsNestedInput
     allocations?: AllocationUpdateManyWithoutStudentNestedInput
   }
 
   export type StudentUncheckedUpdateWithoutRegistrationsInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
     allocations?: AllocationUncheckedUpdateManyWithoutStudentNestedInput
   }
@@ -13314,7 +17001,10 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     registrations?: ExamRegistrationCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassCreateNestedManyWithoutExamInput
   }
 
   export type ExamUncheckedCreateWithoutAllocationsInput = {
@@ -13323,7 +17013,10 @@ export namespace Prisma {
     exam_date: Date | string
     start_time: Date | string
     end_time: Date | string
+    session?: string | null
     registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutExamInput
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutExamInput
+    exam_classes?: ExamClassUncheckedCreateNestedManyWithoutExamInput
   }
 
   export type ExamCreateOrConnectWithoutAllocationsInput = {
@@ -13333,16 +17026,18 @@ export namespace Prisma {
 
   export type StudentCreateWithoutAllocationsInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class: SchoolClassCreateNestedOneWithoutStudentsInput
     registrations?: ExamRegistrationCreateNestedManyWithoutStudentInput
   }
 
   export type StudentUncheckedCreateWithoutAllocationsInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
     school_class_id: bigint | number
     registrations?: ExamRegistrationUncheckedCreateNestedManyWithoutStudentInput
   }
@@ -13357,6 +17052,7 @@ export namespace Prisma {
     bench_number: number
     capacity?: number
     room: RoomCreateNestedOneWithoutBenchesInput
+    bench_overrides?: ExamBenchOverrideCreateNestedManyWithoutBenchInput
   }
 
   export type BenchUncheckedCreateWithoutAllocationsInput = {
@@ -13364,6 +17060,7 @@ export namespace Prisma {
     bench_number: number
     capacity?: number
     room_id: bigint | number
+    bench_overrides?: ExamBenchOverrideUncheckedCreateNestedManyWithoutBenchInput
   }
 
   export type BenchCreateOrConnectWithoutAllocationsInput = {
@@ -13388,7 +17085,10 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: ExamRegistrationUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUpdateManyWithoutExamNestedInput
   }
 
   export type ExamUncheckedUpdateWithoutAllocationsInput = {
@@ -13397,7 +17097,10 @@ export namespace Prisma {
     exam_date?: DateTimeFieldUpdateOperationsInput | Date | string
     start_time?: DateTimeFieldUpdateOperationsInput | Date | string
     end_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: ExamRegistrationUncheckedUpdateManyWithoutExamNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutExamNestedInput
+    exam_classes?: ExamClassUncheckedUpdateManyWithoutExamNestedInput
   }
 
   export type StudentUpsertWithoutAllocationsInput = {
@@ -13413,16 +17116,18 @@ export namespace Prisma {
 
   export type StudentUpdateWithoutAllocationsInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class?: SchoolClassUpdateOneRequiredWithoutStudentsNestedInput
     registrations?: ExamRegistrationUpdateManyWithoutStudentNestedInput
   }
 
   export type StudentUncheckedUpdateWithoutAllocationsInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
     registrations?: ExamRegistrationUncheckedUpdateManyWithoutStudentNestedInput
   }
@@ -13443,6 +17148,7 @@ export namespace Prisma {
     bench_number?: IntFieldUpdateOperationsInput | number
     capacity?: IntFieldUpdateOperationsInput | number
     room?: RoomUpdateOneRequiredWithoutBenchesNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutBenchNestedInput
   }
 
   export type BenchUncheckedUpdateWithoutAllocationsInput = {
@@ -13450,34 +17156,59 @@ export namespace Prisma {
     bench_number?: IntFieldUpdateOperationsInput | number
     capacity?: IntFieldUpdateOperationsInput | number
     room_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutBenchNestedInput
   }
 
   export type StudentCreateManySchool_classInput = {
     id?: bigint | number
-    name: string
+    name?: string | null
     roll_number: string
+    identification_mode?: string
+  }
+
+  export type ExamClassCreateManySchool_classInput = {
+    id?: bigint | number
+    exam_id: bigint | number
   }
 
   export type StudentUpdateWithoutSchool_classInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     registrations?: ExamRegistrationUpdateManyWithoutStudentNestedInput
     allocations?: AllocationUpdateManyWithoutStudentNestedInput
   }
 
   export type StudentUncheckedUpdateWithoutSchool_classInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
     registrations?: ExamRegistrationUncheckedUpdateManyWithoutStudentNestedInput
     allocations?: AllocationUncheckedUpdateManyWithoutStudentNestedInput
   }
 
   export type StudentUncheckedUpdateManyWithoutSchool_classInput = {
     id?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
     roll_number?: StringFieldUpdateOperationsInput | string
+    identification_mode?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ExamClassUpdateWithoutSchool_classInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam?: ExamUpdateOneRequiredWithoutExam_classesNestedInput
+  }
+
+  export type ExamClassUncheckedUpdateWithoutSchool_classInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type ExamClassUncheckedUpdateManyWithoutSchool_classInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
   export type ExamRegistrationCreateManyStudentInput = {
@@ -13539,6 +17270,7 @@ export namespace Prisma {
     bench_number?: IntFieldUpdateOperationsInput | number
     capacity?: IntFieldUpdateOperationsInput | number
     allocations?: AllocationUpdateManyWithoutBenchNestedInput
+    bench_overrides?: ExamBenchOverrideUpdateManyWithoutBenchNestedInput
   }
 
   export type BenchUncheckedUpdateWithoutRoomInput = {
@@ -13546,6 +17278,7 @@ export namespace Prisma {
     bench_number?: IntFieldUpdateOperationsInput | number
     capacity?: IntFieldUpdateOperationsInput | number
     allocations?: AllocationUncheckedUpdateManyWithoutBenchNestedInput
+    bench_overrides?: ExamBenchOverrideUncheckedUpdateManyWithoutBenchNestedInput
   }
 
   export type BenchUncheckedUpdateManyWithoutRoomInput = {
@@ -13559,6 +17292,14 @@ export namespace Prisma {
     seat_number: number
     exam_id: bigint | number
     student_id: bigint | number
+  }
+
+  export type ExamBenchOverrideCreateManyBenchInput = {
+    id?: bigint | number
+    exam_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
   }
 
   export type AllocationUpdateWithoutBenchInput = {
@@ -13582,6 +17323,30 @@ export namespace Prisma {
     student_id?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
+  export type ExamBenchOverrideUpdateWithoutBenchInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    exam?: ExamUpdateOneRequiredWithoutBench_overridesNestedInput
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateWithoutBenchInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateManyWithoutBenchInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    exam_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ExamRegistrationCreateManyExamInput = {
     id?: bigint | number
     student_id: bigint | number
@@ -13592,6 +17357,19 @@ export namespace Prisma {
     seat_number: number
     student_id: bigint | number
     bench_id: bigint | number
+  }
+
+  export type ExamBenchOverrideCreateManyExamInput = {
+    id?: bigint | number
+    bench_id: bigint | number
+    override_capacity: number
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type ExamClassCreateManyExamInput = {
+    id?: bigint | number
+    school_class_id: bigint | number
   }
 
   export type ExamRegistrationUpdateWithoutExamInput = {
@@ -13628,6 +17406,45 @@ export namespace Prisma {
     seat_number?: IntFieldUpdateOperationsInput | number
     student_id?: BigIntFieldUpdateOperationsInput | bigint | number
     bench_id?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type ExamBenchOverrideUpdateWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    bench?: BenchUpdateOneRequiredWithoutBench_overridesNestedInput
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamBenchOverrideUncheckedUpdateManyWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    bench_id?: BigIntFieldUpdateOperationsInput | bigint | number
+    override_capacity?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamClassUpdateWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    school_class?: SchoolClassUpdateOneRequiredWithoutExam_classesNestedInput
+  }
+
+  export type ExamClassUncheckedUpdateWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type ExamClassUncheckedUpdateManyWithoutExamInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    school_class_id?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
 

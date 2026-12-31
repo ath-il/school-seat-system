@@ -157,9 +157,16 @@ export async function buildSeatingChartPdf(
           .font("Helvetica")
           .fontSize(7.5)
           .fillColor(TEXT_MUTED)
-          .text(`Cap: ${benchData.bench.capacity}`, x + 6, y + 24, {
-            width: colWidths[0] - 12,
-          });
+          .text(
+            benchData.bench.hasOverride
+              ? `Cap: ${benchData.bench.capacity} (N:${benchData.bench.normalCapacity})`
+              : `Cap: ${benchData.bench.capacity}`,
+            x + 6,
+            y + 24,
+            {
+              width: colWidths[0] - 12,
+            }
+          );
         x += colWidths[0];
 
         for (let i = 0; i < 3; i++) {
@@ -197,7 +204,7 @@ export async function buildSeatingChartPdf(
               .fontSize(8.5)
               .fillColor(TEXT_DARK)
               .text(
-                `${seat.allocation.rollNumber} — ${seat.allocation.studentName}`,
+                `${seat.allocation.classLabel} / ${seat.allocation.rollNumber}`,
                 x + 6,
                 y + 9,
                 { width: w - 12, ellipsis: true, height: 14 }
@@ -206,7 +213,7 @@ export async function buildSeatingChartPdf(
               .font("Helvetica")
               .fontSize(7.5)
               .fillColor("#334155")
-              .text(`Class ${seat.allocation.classLabel}`, x + 6, y + 25, {
+              .text(seat.allocation.studentName, x + 6, y + 25, {
                 width: w - 12,
                 ellipsis: true,
               });

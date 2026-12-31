@@ -5,6 +5,7 @@ import {
   Building2,
   Armchair,
   CalendarDays,
+  CalendarClock,
   ClipboardList,
   Grid3x3,
 } from "lucide-react";
@@ -58,6 +59,13 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/exams",
     matchPrefixes: ["/exams"],
     icon: CalendarDays,
+    group: "exam",
+  },
+  {
+    label: "Timetable",
+    href: "/timetable",
+    matchPrefixes: ["/timetable"],
+    icon: CalendarClock,
     group: "exam",
   },
   {

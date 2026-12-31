@@ -21,9 +21,11 @@ import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
 import { AllocationStatusBadge } from "@/components/shared/status-badge";
 import { AllocationControls } from "@/components/modules/allocation-controls";
+import { ExamBenchOverrides } from "@/components/modules/exam-bench-overrides";
 import { NotFoundError } from "@/lib/errors";
 import { getExamAllocationSummary } from "@/server/services/allocation.service";
 import { getExamById } from "@/server/services/exam.service";
+import { listExamBenchOverrides } from "@/server/services/override.service";
 import { listAllRoomOptions } from "@/server/services/room.service";
 import { formatShortDate } from "@/lib/utils";
 
@@ -38,11 +40,13 @@ export default async function AllocationManagePage({
   let exam;
   let summary;
   let rooms;
+  let overrides;
   try {
-    [exam, summary, rooms] = await Promise.all([
+    [exam, summary, rooms, overrides] = await Promise.all([
       getExamById(id),
       getExamAllocationSummary(id),
       listAllRoomOptions(),
+      listExamBenchOverrides(id),
     ]);
   } catch (err) {
     if (err instanceof NotFoundError) notFound();
@@ -151,6 +155,12 @@ export default async function AllocationManagePage({
         examId={exam.id}
         examSubject={exam.subject}
         totalAllocated={summary.totalAllocated}
+        rooms={rooms}
+      />
+
+      <ExamBenchOverrides
+        examId={exam.id}
+        overrides={overrides}
         rooms={rooms}
       />
 

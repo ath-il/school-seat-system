@@ -243,8 +243,13 @@ export default async function SeatingChartPage({
                         Bench {benchData.bench.benchNumber}
                       </span>
                       <Badge variant="secondary">
-                        Capacity: {benchData.bench.capacity}
+                        Effective Capacity: {benchData.bench.capacity}
                       </Badge>
+                      {benchData.bench.hasOverride ? (
+                        <Badge variant="warning">
+                          Override (Normal: {benchData.bench.normalCapacity})
+                        </Badge>
+                      ) : null}
                     </div>
                     {benchData.hasSameClass ? (
                       <Badge variant="warning">Same-class pair</Badge>
@@ -268,10 +273,10 @@ export default async function SeatingChartPage({
                               </Badge>
                             </div>
                             <p className="font-semibold text-foreground leading-snug">
-                              {seat.allocation.studentName}
+                              {seat.allocation.classLabel} / {seat.allocation.rollNumber}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              Roll No: {seat.allocation.rollNumber}
+                              {seat.allocation.studentName}
                             </p>
                           </div>
                         );
